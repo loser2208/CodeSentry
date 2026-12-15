@@ -98,6 +98,9 @@ codesentry eval --provider sarvam --model sarvam-105b --sample 220 --rpm 60 \
 - **Sample**: stratified by category × (real, fake), fixed seed, so small
   categories are not drowned out and runs are comparable. `--sample 0` runs all
   2,740 cases.
+- **Held-out check**: verifier v2 was written after reading run 2's mistakes on
+  the seed-7 sample, so its seed-7 numbers are optimistic. `--seed 8` draws a
+  different 220 cases that no prompt was tuned on.
 - **Scoring**: a case counts as flagged when a finding of the case's own category
   is reported in its file, as in the official OWASP scorecards. Reported for three
   modes side by side: `static`, `analyst`, `verified`.
@@ -125,7 +128,8 @@ or accounting bug fails the build. A manual `live-eval` job runs Sarvam with the
 | static pass | none | 2,740 | 0.516 | 1.000 | 1.000 | 0.000 | 0 |
 | run 2: analyst only | `sarvam-105b` | 220 | 0.559 | 0.473 | 0.373 | 0.100 [-0.024, 0.223] | 3,615 (both stages) |
 | run 2: analyst + verifier v1 | `sarvam-105b` | 220 | 0.809 | 0.154 | 0.036 | 0.118 [0.048, 0.188] | |
-| run 3: analyst + verifier v2 | `sarvam-105b` | 220 | *pending* | | | | |
+| run 3: analyst + verifier v2 (seed 7, tuned on) | `sarvam-105b` | 220 | *pending* | | | | |
+| run 4: analyst + verifier v2 (seed 8, held out) | `sarvam-105b` | 220 | *pending* | | | | |
 
 What the runs showed:
 
