@@ -2,7 +2,7 @@
 
 - Model: `mock-rules-v1`
 - Cases: 220 (110 real, 110 fake), stratified by category and label, seed 7
-- Run at: 2026-12-15T15:36:03+00:00
+- Run at: 2026-12-15T17:21:57+00:00
 
 | Mode | Precision | Recall (TPR) | FPR | F1 | Benchmark score (95% CI) |
 |---|---|---|---|---|---|
@@ -12,12 +12,12 @@
 
 Verifier: removed 87 false positives (79.1% of the analyst's), kept 52.7% of true positives.
 
-Cost: 440 LLM calls, 712,091 in / 44,198 out tokens.
+Cost: 440 LLM calls, 723,741 in / 44,198 out tokens.
 
 | Stage | Calls | Input tokens | Output tokens | p50 latency (s) | p95 latency (s) |
 |---|---|---|---|---|---|
-| analyze | 220 | 387,251 | 39,578 | 0.0 | 0.0 |
-| verify | 220 | 324,840 | 4,620 | 0.0 | 0.0 |
+| analyze | 220 | 387,522 | 39,578 | 0.0 | 0.0 |
+| verify | 220 | 336,219 | 4,620 | 0.0 | 0.0 |
 
 Per category (verified):
 

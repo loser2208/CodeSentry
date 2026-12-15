@@ -134,3 +134,27 @@ def test_eval_reports_errors_and_answered_only(tmp_path):
     assert res["meta"]["errors"] == 1 and res["meta"]["error_types"] == {"ProviderBlocked": 1}
     assert res["modes"]["verified_answered_only"]["cases"] == 3
     assert "Errors: 1 of 4" in eval_markdown(res)
+
+
+def test_config_values_reach_both_agents(tmp_path):
+    from codesentry.ingest import collect_candidates
+    from codesentry.models import Finding
+    from codesentry.prompts import VERIFIER_SYSTEM_PRIMITIVE, VERIFIER_SYSTEM_TAINT, analyst_messages, verifier_messages
+
+    (tmp_path / "res").mkdir()
+    (tmp_path / "res" / "app.properties").write_text("# algorithms\nhashAlg1=MD5\nunused=x\n")
+    (tmp_path / "H.java").write_text(
+        'class H { void f(java.util.Properties p) throws Exception {\n'
+        '  String a = p.getProperty("hashAlg1", "SHA512");\n'
+        '  java.security.MessageDigest.getInstance(a);\n} }\n'
+    )
+    [cand], _ = collect_candidates(tmp_path)
+    assert cand.config == {"hashAlg1": "MD5"}
+    assert "hashAlg1 = MD5" in analyst_messages(cand)[1]
+
+    def finding(cat):
+        return Finding("H.java", cat, 328, 3, "medium", 0.8, "", "", "", "", "")
+
+    sys_h, user_h = verifier_messages(cand, finding("hash"))
+    assert sys_h is VERIFIER_SYSTEM_PRIMITIVE and "hashAlg1 = MD5" in user_h
+    assert verifier_messages(cand, finding("sqli"))[0] is VERIFIER_SYSTEM_TAINT

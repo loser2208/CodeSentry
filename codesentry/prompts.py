@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from .models import CATEGORIES, Candidate, Finding
+from .models import CATEGORIES, WEAK_PRIMITIVE_CATEGORIES, Candidate, Finding
 
 ANALYST_SYSTEM = """You are a senior application-security engineer reviewing source code for exploitable vulnerabilities.
 
@@ -22,16 +22,55 @@ Rules:
 {{"sources": [string], "findings": [{{"category": string, "line": int, "severity": "critical"|"high"|"medium"|"low", "confidence": number between 0 and 1, "source": string, "sink": string, "trace": string, "explanation": string, "fix": string}}]}}
 - If there is no real vulnerability, return {{"sources": [...], "findings": []}}."""
 
-VERIFIER_SYSTEM = """You are a sceptical security reviewer. Another analyst reported the finding below. Your job is to reject false positives.
+_VERIFIER_JSON = """Return ONLY a JSON object:
+{"verdict": "confirmed"|"rejected", "confidence": number between 0 and 1, "reason": string}"""
+
+_JUDGE_THE_CODE = """Judge whether the vulnerability exists in the code, not whether the analyst described it well.
+If the analyst's trace or line numbers are wrong but the vulnerability is real, confirm it.
+Reject only when you can point to the specific code that makes it safe."""
+
+# v2: after the first live run, 35 of 52 true positives were rejected. Two patterns:
+# weak-primitive findings were rejected because "the input is not attacker-controlled",
+# and real bugs were rejected because the analyst's trace was worded wrongly.
+VERIFIER_SYSTEM_TAINT = (
+    """You are a sceptical security reviewer. Another analyst reported the injection-style finding below.
+Your job is to reject false positives.
 
 Check, in order:
-1. Is the claimed source really attacker-controlled?
-2. Follow the exact path to the sink. Is the tainted value overwritten, replaced by a constant, swapped for a different collection element, or sanitised/encoded for this sink type before use?
-3. Are all branches on the path reachable? Evaluate constant arithmetic and string comparisons.
-4. For weak-crypto, weak-hash, weak-random and cookie findings: is the algorithm or flag really weak/missing at runtime (check the actual algorithm string and the actual class used)?
+1. Is the claimed source really attacker-controlled (parameters, headers, cookies, query string, body)?
+2. Follow the value to the sink. Is it overwritten, replaced by a constant, swapped for a different
+   collection element, or sanitised/encoded for this sink type before use?
+3. Are all branches on the path reachable? Evaluate constant arithmetic carefully (Java integer
+   division truncates) and string comparisons.
 
-Confirm only if the vulnerability is real on a reachable path. Return ONLY a JSON object:
-{"verdict": "confirmed"|"rejected", "confidence": number between 0 and 1, "reason": string}"""
+"""
+    + _JUDGE_THE_CODE
+    + "\n\n"
+    + _VERIFIER_JSON
+)
+
+VERIFIER_SYSTEM_PRIMITIVE = (
+    """You are a sceptical security reviewer. Another analyst reported a weak-security-primitive finding.
+Such findings do NOT need attacker-controlled input: never reject one because the input is not
+attacker-controlled.
+
+Check:
+1. Which algorithm, class or flag is actually used at runtime on a reachable path? Resolve string
+   constants, variables and the CONFIG values given with the code.
+2. Weak (confirm): hashes MD5, MD2, MD4, SHA-1 ("SHA1", "SHA-1", "SHA"); ciphers DES, DESede/3DES,
+   RC2, RC4, any ECB mode; java.util.Random, Math.random, ThreadLocalRandom or Python random used for
+   values such as cookies, tokens, session data or IDs; a cookie created without setSecure(true);
+   TLS certificate verification disabled.
+3. Strong (reject): SHA-256/384/512, SHA-3, AES-GCM/CCM, SecureRandom or secrets, setSecure(true).
+
+"""
+    + _JUDGE_THE_CODE
+    + "\n\n"
+    + _VERIFIER_JSON
+)
+
+# kept for backward compatibility with code that imports it
+VERIFIER_SYSTEM = VERIFIER_SYSTEM_TAINT
 
 REPAIR_SUFFIX = """
 
@@ -43,6 +82,13 @@ def allowed_categories(language: str) -> list[str]:
     java_only = ["sqli", "cmdi", "pathtraver", "xss", "ldapi", "xpathi", "trustbound", "crypto", "hash", "weakrand", "securecookie"]
     python = ["sqli", "cmdi", "pathtraver", "xss", "codeinj", "deserialization", "hash", "weakrand", "tlsverify", "crypto"]
     return java_only if language == "java" else python
+
+
+def _config_block(c: Candidate) -> str:
+    if not c.config:
+        return ""
+    lines = "\n".join(f"{k} = {v}" for k, v in c.config.items())
+    return f"CONFIG (project configuration values this file reads):\n{lines}\n"
 
 
 def analyst_messages(c: Candidate) -> tuple[str, str]:
@@ -57,6 +103,7 @@ def analyst_messages(c: Candidate) -> tuple[str, str]:
         f"Sink lines: {', '.join(map(str, c.sink_lines))}\n"
         f"Pattern hits: {'; '.join(f'{k}@' + ','.join(map(str, v)) for k, v in sorted(c.sinks.items()))}\n"
         "The candidate categories come from a pattern matcher and are hints, not conclusions.\n"
+        f"{_config_block(c)}"
         "<code>\n"
         f"{c.numbered_code()}\n"
         "</code>"
@@ -77,8 +124,10 @@ def verifier_messages(c: Candidate, f: Finding) -> tuple[str, str]:
         "### TASK: VERIFY\n"
         f"File: {c.file}\n"
         f"FINDING: {json.dumps(finding)}\n"
+        f"{_config_block(c)}"
         "<code>\n"
         f"{c.numbered_code()}\n"
         "</code>"
     )
-    return VERIFIER_SYSTEM, user
+    system = VERIFIER_SYSTEM_PRIMITIVE if f.category in WEAK_PRIMITIVE_CATEGORIES else VERIFIER_SYSTEM_TAINT
+    return system, user

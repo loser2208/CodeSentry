@@ -1,0 +1,2789 @@
+{
+  "meta": {
+    "benchmark": "OWASP Benchmark v1.2 (Java)",
+    "cases": 220,
+    "real": 110,
+    "fake": 110,
+    "seed": 7,
+    "date": "2026-12-15T17:02:19+00:00",
+    "model": "sarvam-105b",
+    "errors": 13,
+    "error_types": {
+      "ParseError": 2,
+      "ProviderBlocked": 6,
+      "TruncatedOutput": 5
+    }
+  },
+  "modes": {
+    "static": {
+      "tp": 110,
+      "fp": 110,
+      "fn": 0,
+      "tn": 0,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "accuracy": 0.5,
+      "youden": 0.0,
+      "benchmark_score": 0.0,
+      "ci95": {
+        "benchmark_score": [
+          0.0,
+          0.0
+        ],
+        "precision": [
+          0.4318,
+          0.5682
+        ],
+        "fpr": [
+          1.0,
+          1.0
+        ]
+      },
+      "per_category": {
+        "cmdi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "crypto": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "hash": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "ldapi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "pathtraver": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "securecookie": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "sqli": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "trustbound": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "weakrand": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "xpathi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "xss": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        }
+      }
+    },
+    "analyst": {
+      "tp": 52,
+      "fp": 41,
+      "fn": 58,
+      "tn": 69,
+      "tpr": 0.4727,
+      "fpr": 0.3727,
+      "precision": 0.5591,
+      "f1": 0.5123,
+      "accuracy": 0.55,
+      "youden": 0.1,
+      "benchmark_score": 0.1,
+      "ci95": {
+        "benchmark_score": [
+          -0.0239,
+          0.223
+        ],
+        "precision": [
+          0.4556,
+          0.6559
+        ],
+        "fpr": [
+          0.2857,
+          0.4583
+        ]
+      },
+      "per_category": {
+        "cmdi": {
+          "tp": 5,
+          "fp": 5,
+          "fn": 5,
+          "tn": 5,
+          "tpr": 0.5,
+          "fpr": 0.5,
+          "score": 0.0
+        },
+        "crypto": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 5,
+          "tn": 9,
+          "tpr": 0.5,
+          "fpr": 0.1,
+          "score": 0.4
+        },
+        "hash": {
+          "tp": 4,
+          "fp": 5,
+          "fn": 6,
+          "tn": 5,
+          "tpr": 0.4,
+          "fpr": 0.5,
+          "score": -0.1
+        },
+        "ldapi": {
+          "tp": 6,
+          "fp": 4,
+          "fn": 4,
+          "tn": 6,
+          "tpr": 0.6,
+          "fpr": 0.4,
+          "score": 0.2
+        },
+        "pathtraver": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 7,
+          "tn": 5,
+          "tpr": 0.3,
+          "fpr": 0.5,
+          "score": -0.2
+        },
+        "securecookie": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 6,
+          "tn": 8,
+          "tpr": 0.4,
+          "fpr": 0.2,
+          "score": 0.2
+        },
+        "sqli": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 3,
+          "tn": 7,
+          "tpr": 0.7,
+          "fpr": 0.3,
+          "score": 0.4
+        },
+        "trustbound": {
+          "tp": 0,
+          "fp": 5,
+          "fn": 10,
+          "tn": 5,
+          "tpr": 0.0,
+          "fpr": 0.5,
+          "score": -0.5
+        },
+        "weakrand": {
+          "tp": 6,
+          "fp": 5,
+          "fn": 4,
+          "tn": 5,
+          "tpr": 0.6,
+          "fpr": 0.5,
+          "score": 0.1
+        },
+        "xpathi": {
+          "tp": 5,
+          "fp": 3,
+          "fn": 5,
+          "tn": 7,
+          "tpr": 0.5,
+          "fpr": 0.3,
+          "score": 0.2
+        },
+        "xss": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 3,
+          "tn": 7,
+          "tpr": 0.7,
+          "fpr": 0.3,
+          "score": 0.4
+        }
+      }
+    },
+    "verified": {
+      "tp": 17,
+      "fp": 4,
+      "fn": 93,
+      "tn": 106,
+      "tpr": 0.1545,
+      "fpr": 0.0364,
+      "precision": 0.8095,
+      "f1": 0.2595,
+      "accuracy": 0.5591,
+      "youden": 0.1182,
+      "benchmark_score": 0.1182,
+      "ci95": {
+        "benchmark_score": [
+          0.0482,
+          0.1875
+        ],
+        "precision": [
+          0.625,
+          0.9545
+        ],
+        "fpr": [
+          0.0085,
+          0.0734
+        ]
+      },
+      "per_category": {
+        "cmdi": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "tn": 10,
+          "tpr": 0.1,
+          "fpr": 0.0,
+          "score": 0.1
+        },
+        "crypto": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "tn": 10,
+          "tpr": 0.1,
+          "fpr": 0.0,
+          "score": 0.1
+        },
+        "hash": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 10,
+          "tn": 9,
+          "tpr": 0.0,
+          "fpr": 0.1,
+          "score": -0.1
+        },
+        "ldapi": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 6,
+          "tn": 10,
+          "tpr": 0.4,
+          "fpr": 0.0,
+          "score": 0.4
+        },
+        "pathtraver": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10,
+          "tpr": 0.2,
+          "fpr": 0.0,
+          "score": 0.2
+        },
+        "securecookie": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "tn": 10,
+          "tpr": 0.1,
+          "fpr": 0.0,
+          "score": 0.1
+        },
+        "sqli": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 6,
+          "tn": 9,
+          "tpr": 0.4,
+          "fpr": 0.1,
+          "score": 0.3
+        },
+        "trustbound": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "tn": 10,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "score": 0.0
+        },
+        "weakrand": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 9,
+          "tn": 9,
+          "tpr": 0.1,
+          "fpr": 0.1,
+          "score": 0.0
+        },
+        "xpathi": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 8,
+          "tn": 9,
+          "tpr": 0.2,
+          "fpr": 0.1,
+          "score": 0.1
+        },
+        "xss": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "tn": 10,
+          "tpr": 0.1,
+          "fpr": 0.0,
+          "score": 0.1
+        }
+      }
+    },
+    "verifier_effect": {
+      "false_positives_removed": 37,
+      "fp_reduction": 0.9024,
+      "true_positives_kept": 0.3269
+    },
+    "verified_answered_only": {
+      "tp": 17,
+      "fp": 4,
+      "fn": 88,
+      "tn": 98,
+      "tpr": 0.1619,
+      "fpr": 0.0392,
+      "precision": 0.8095,
+      "f1": 0.2698,
+      "accuracy": 0.5556,
+      "youden": 0.1227,
+      "benchmark_score": 0.119,
+      "ci95": {
+        "benchmark_score": [
+          0.0421,
+          0.2004
+        ],
+        "precision": [
+          0.625,
+          0.9615
+        ],
+        "fpr": [
+          0.0089,
+          0.0825
+        ]
+      },
+      "per_category": {
+        "cmdi": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 6,
+          "tn": 7,
+          "tpr": 0.1429,
+          "fpr": 0.0,
+          "score": 0.1429
+        },
+        "crypto": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "tn": 8,
+          "tpr": 0.1,
+          "fpr": 0.0,
+          "score": 0.1
+        },
+        "hash": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 10,
+          "tn": 8,
+          "tpr": 0.0,
+          "fpr": 0.1111,
+          "score": -0.1111
+        },
+        "ldapi": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 6,
+          "tn": 10,
+          "tpr": 0.4,
+          "fpr": 0.0,
+          "score": 0.4
+        },
+        "pathtraver": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10,
+          "tpr": 0.2,
+          "fpr": 0.0,
+          "score": 0.2
+        },
+        "securecookie": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "tn": 10,
+          "tpr": 0.1,
+          "fpr": 0.0,
+          "score": 0.1
+        },
+        "sqli": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 6,
+          "tn": 8,
+          "tpr": 0.4,
+          "fpr": 0.1111,
+          "score": 0.2889
+        },
+        "trustbound": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "tn": 10,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "score": 0.0
+        },
+        "weakrand": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 9,
+          "tn": 8,
+          "tpr": 0.1,
+          "fpr": 0.1111,
+          "score": -0.0111
+        },
+        "xpathi": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 8,
+          "tn": 9,
+          "tpr": 0.2,
+          "fpr": 0.1,
+          "score": 0.1
+        },
+        "xss": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "tn": 10,
+          "tpr": 0.1,
+          "fpr": 0.0,
+          "score": 0.1
+        }
+      },
+      "cases": 207
+    }
+  },
+  "cost": {
+    "stages": {
+      "analyze": {
+        "calls": 214,
+        "cached_calls": 0,
+        "input_tokens": 448857,
+        "output_tokens": 63037,
+        "usd": null,
+        "latency_p50_s": 0.84,
+        "latency_p95_s": 3.527
+      },
+      "analyze_repair": {
+        "calls": 12,
+        "cached_calls": 0,
+        "input_tokens": 25951,
+        "output_tokens": 10396,
+        "usd": null,
+        "latency_p50_s": 1.358,
+        "latency_p95_s": 8.596
+      },
+      "verify": {
+        "calls": 94,
+        "cached_calls": 0,
+        "input_tokens": 176553,
+        "output_tokens": 51454,
+        "usd": null,
+        "latency_p50_s": 1.872,
+        "latency_p95_s": 10.039
+      },
+      "verify_repair": {
+        "calls": 7,
+        "cached_calls": 0,
+        "input_tokens": 11617,
+        "output_tokens": 7507,
+        "usd": null,
+        "latency_p50_s": 2.452,
+        "latency_p95_s": 380.422
+      }
+    },
+    "total": {
+      "calls": 327,
+      "input_tokens": 662978,
+      "output_tokens": 132394,
+      "usd": null
+    },
+    "per_file": {
+      "tokens": 3615.3,
+      "usd": null
+    }
+  },
+  "cases": [
+    {
+      "case": "BenchmarkTest00016",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00023",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported trace contains a logical error: the source line is 47 (new java.util.Random().nextFloat()) and the sink is on line 76 (new javax.servlet.http.Cookie(...)). The trace incorrectly states the source as 'java.util.Random().nextFloat()'. More importantly, the value 'rememberMeKey' is derived from 'rand' via Float.toString(rand).substring(2), which is not necessarily a weakness in isolation, but the critical issue is that the path to the sink is not purely attacker-controlled because the cookie creation occurs only inside an else block guarded by 'if (foundUser)'. The variable 'foundUser' is set based on comparing an incoming cookie's value against the session attribute 'request.getSession().getAttribute(cookieName)'. This means the sink is reached only when the incoming request does NOT contain a matching cookie. The source (random number) is always executed, but the sink (cookie creation) is conditionally reachable. However, the report's primary claim is that java.util.Random "
+    },
+    {
+      "case": "BenchmarkTest00044",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source is request.getParameterValues(\"BenchmarkTest00044\"), which is attacker-controlled HTTP input. The tainted value is assigned to param at line 46, then directly concatenated into the LDAP filter string at line 56 as \"(&(objectclass=person)(uid=\" + param + \"))\". This filter is then passed without any sanitisation or parameterisation to ctx.search(base, filter, sc) at line 59. All branches are reachable: the if (values != null && values.length > 0) at line 46 is a standard parameter check and the else at line 47 is also reachable. There are no subsequent overwrites or sanitisations of para<|reserved_token_163777|> or filter before the sink. The sink is a direct LDAP search call with the attacker-controlled filter injected into the string. Therefore, LDAP injection is possible on a reachable path."
+    },
+    {
+      "case": "BenchmarkTest00047",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The trace claims the sink is response.getWriter().println() with concatenated string containing queryString-derived text. However, the actual sink at line 49-53 is response.getWriter().println() with a hardcoded diagnostic string that only includes the literal text 'BenchmarkTest00047'. The query string value is never concatenated into that println call. The only place where queryString-derived content reaches a sink is at line 73, where response.getWriter().format(param, obj) uses a format string 'param' that is URL-decoded from the query string. This is a format string issue, not an XSS via concatenation. Moreover, the claimed trace path (paramLoc == -1 branch) does not lead to the described sink with concatenated queryString text. The X-XSS-Protection header is indeed set to 0, but the XSS path itself is fabricated."
+    },
+    {
+      "case": "BenchmarkTest00077",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "ProviderBlocked: HTTP 403 from gateway at https://api.sarvam.ai/v1/chat/completions (request body rejected)",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00097",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00116",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00118",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00123",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00124",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00128",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00129",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "TruncatedOutput: reply cut off at max_tokens=8000 (8000 output tokens); raise --max-tokens or lower --reasoning-effort",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00140",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source java.lang.Math.random() at line 63 is indeed attacker-controllable in the sense that it is called in a servlet handling a request, but the trace claims the value is used in a cookie at line 93 and session attribute at line 99. However, the value is first transformed via Double.toString(value).substring(2), which truncates to a constant-length 15-char string (e.g., '123456789012345' from 0.xxxx). This truncation and substring operation does not preserve the full entropy of the double, and more importantly, the sink path is unreachable because the double value is never used as a direct user-controlled input; it is generated internally. The finding mischaracterizes the issue: Math.random() is weak cryptographically, but the reported sink (rememberMeKey assigned from Double.toString(value).substring(2)) is not a direct taint propagation from an attacker source; it is a generated value. The real problem would be if the attacker could influence the random value, but here they cann"
+    },
+    {
+      "case": "BenchmarkTest00159",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "ProviderBlocked: HTTP 403 from gateway at https://api.sarvam.ai/v1/chat/completions (request body rejected)",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00176",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source is attacker-controlled (HTTP header), but the path to the sink includes a conditional branch on osName.indexOf(\"Windows\") != -1. On non-Windows platforms, cmd remains the empty string \"\", so cmd + bar becomes just bar. However, the claim requires the source to reach the sink as part of cmd + bar in a way that forms a full command string. More critically, the actual issue is the missing check for null header: if request.getHeader returns null, param is assigned \"\" (empty string) before the decode call. URLDecoder.decode(\"\", \"UTF-8\") returns \"\", so bar is \"\". The sink then becomes r.exec(\"\" + \"\", ...), which is just r.exec(\"\") \u2014 not a command injection. The trace incorrectly assumes param always holds the header value; it is overwritten to \"\" when the header is absent. The only way injection arises is if the header is present AND the OS is Windows, but the trace does not account for the empty-string fallback. Since the reported source value may be absent and the conditional on"
+    },
+    {
+      "case": "BenchmarkTest00177",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The analyst's reasoning contains a critical flaw: the analyst claims that because the if condition (7*42-86=188 which is not >200, so always false) is always false, the else branch is always taken, and therefore bar = param (the decoded header value). However, this is incorrect. The code has 'else bar = param;' but the variable 'param' is overwritten by URLDecoder.decode on line 49. After line 49, param holds the decoded header value. Then at line 56, in the else branch, bar = param, so bar gets the decoded header value. Wait, that seems to actually happen. Let me re-read carefully. Actually, looking at the trace: request.getHeader('BenchmarkTest00177') at line 45 -> param at line 45 -> url-decoded param at line 49 -> conditional assignment to bar at line 56 (false branch, 7*42-86=188 which is not >200, so always false) -> cmd at line 61 (Windows branch) -> exec at line 69. The source is request.getHeader('BenchmarkTest00177'), which is attacker-controlled. It flows into param, then UR"
+    },
+    {
+      "case": "BenchmarkTest00210",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00211",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "ParseError: 'findings' must be a list",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00221",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The finding claims the source is request.getHeaders(name), but the actual source is request.getHeaderNames() and then request.getHeaders(name), which is acceptable. More critically, the trace states that param is discarded because condition (7 * 18) + num > 200 is always true. At runtime, 7*18=126, +num(106)=232, 232>200 is true. Therefore the ternary operator selects the constant 'This_should_always_happen' for bar, overwriting param. The sink on line 74 uses fileName which is built from bar on line 72, so the untrusted header value never reaches the sink. The reported path is not a real vulnerability."
+    },
+    {
+      "case": "BenchmarkTest00222",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00233",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00235",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00241",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is request.getHeaderNames() -> request.getHeaders(name) -> param. However, at line 54, param is assigned the header name string, not the header value. The trace incorrectly states param is the first non-standard HTTP header value. The sink uses str (line 83), which is derived from param via conditional logic at lines 69-82. The condition (7*42)-86>200 is indeed always true (294-86=208>200), so bar is assigned the constant \"This_should_always_happen\" at line 66. This constant is then used to initialize inputParam at line 70 (Object inputParam = param; \u2014 but param still holds the header name, not bar). Wait, re-reading: inputParam is assigned param (the header name), then at line 71 if it's a String, str = param. So str = param = header name. Thus the sink uses the header name, not a value. But the main rejection reason is the sink is response.addCookie(cookie) where cookie value is str, and the report claims user-controlled header value is used as cookie value. In rea"
+    },
+    {
+      "case": "BenchmarkTest00255",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00262",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00264",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: reply cut off at max_tokens=3000 (3000 output tokens); raise --max-tokens or lower --reasoning-effort"
+    },
+    {
+      "case": "BenchmarkTest00269",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00272",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00300",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source is request.getHeaders('BenchmarkTest00300'), which is attacker-controlled HTTP header input. The trace in the finding correctly follows the value: headers.nextElement() produces param, then URLDecoder.decode on param assigns back to param, then the value is used as the cookie value via str. The cookie.setSecure(false) is called on line 79 with no intervening sanitization or overwrite of the cookie value or the secure flag. All branches are reachable: the if (headers != null && headers.hasMoreElements()) block is reachable in a request carrying the header; the if (inputParam instanceof String) branch is always true because inputParam is param which is a String, so str = ((String) inputParam) is executed; the later if (inputParam instanceof java.io.InputStream) is false, so skipped; the if (''.equals(str)) check will see str as at least 'No cookie value supplied' because param is non-null after URL decoding (unless headers missing, but then param stays '' and bar stays '', and"
+    },
+    {
+      "case": "BenchmarkTest00308",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is attacker-controlled (request.getHeaders), but the sink path is blocked by a constant arithmetic condition that is never true. Specifically, (7 * 42) - 86 = 200, and 200 > 200 is false, so the else branch executes and bar = param. However, the analysis incorrectly claims bar becomes the untrusted header value; in reality, the condition is false, so bar = param (the decoded header). Yet, the sink uses r.exec(cmd + bar, argsEnv). The issue is that bar is assigned param, but param is URLDecoder.decode of the header. While this appears to allow command injection, the finding's explanation states the condition is always false and bar is assigned the untrusted header value, which is correct for the else branch. The critical flaw is that the finding assumes the condition is always false and thus the attack path is open, but the actual code shows the condition is (7 * 42) - 86 > 200, which is 200 > 200, false. The else branch assigns bar = param, so the untrusted value flo"
+    },
+    {
+      "case": "BenchmarkTest00320",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source (request.getHeaders(\"BenchmarkTest00320\")) is attacker-controlled, but the tainted value is URL-decoded and then assigned to bar on the false branch of a constant condition (7 * 42) - num > 200; this condition is always false (7*42=288, 288-106=182, 182>200 is false), so bar is never assigned the param value on a reachable path. The weakrand sink call (SecureRandom.getInstance(\"SHA1PRNG\").nextLong()) is never reached with attacker-controlled input; even if reached, the finding conflates a weak-algorithm static pattern with a data-flow vulnerability. The trace and explanation in the original report are incorrect: the param does not reach the sink, and the algorithm name alone does not constitute an exploitable vulnerability in this context. Therefore the vulnerability is rejected as a false positive."
+    },
+    {
+      "case": "BenchmarkTest00325",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "ParseError: 'findings' must be a list",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00334",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00347",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00367",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00370",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported finding claims a weak hash vulnerability based on sink java.security.MessageDigest.getInstance(...), but the actual algorithm string 'sha-384' is a constant strong hash. Step 1: source request.getParameter(\"BenchmarkTest00370\") is attacker-controlled. Step 2: the tainted value flows into variable bar, then into inputParam, then into input (as bytes), and is passed to md.update(input); however, the algorithm name used at the sink is the constant string 'sha-384', not a weak algorithm. Step 3: the branch condition (500/42)+196 > 200 evaluates to approximately 33.33+196=229.33>200, which is always true, so the reachable path assigns bar = param. Step 4: for weak-hash findings, the algorithm string is 'sha-384', a strong hash, so the weak-hash condition is not met. Therefore the finding is a false positive."
+    },
+    {
+      "case": "BenchmarkTest00387",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00395",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00396",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "ProviderBlocked: HTTP 403 from gateway at https://api.sarvam.ai/v1/chat/completions (request body rejected)",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00397",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00405",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00414",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00434",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source is request.getParameter, which is attacker-controlled. The trace shows param is used to create bar via thing.doSomething(param), and then bar is concatenated directly into the SQL string sql = \"SELECT * from USERS where USERNAME='foo' and PASSWORD='\" + bar + \"'\"; without any sanitization or parameter binding. This string is passed to DatabaseHelper.JDBCtemplate.batchUpdate(sql). There are no branches that prevent this path; the null check on param only defaults it to an empty string, which is still reachable. The SQL query is built with string concatenation, enabling SQL injection. The reporting analyst correctly identified the sink and the unsanitized flow."
+    },
+    {
+      "case": "BenchmarkTest00442",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00450",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00453",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00458",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed attack path requires param (derived from request.getParameterMap()) to reach the File constructor at line 77, but switchTarget is computed from guess='ABC' as 'B'. The switch statement therefore executes only case 'B', assigning bar='bob' (a constant). On the reachable execution path, param is never assigned to bar; it is overwritten by the constant 'bob'. Thus the sink receives a safe constant, not the attacker-controlled value. The finding is a false positive."
+    },
+    {
+      "case": "BenchmarkTest00464",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is request.parameterMap filtered by key 'BenchmarkTest00464', which is attacker-controlled. Step 2: The tainted value `param` is used to construct `bar` via substring, but the tainted value is overwritten before reaching the sink. On line 57, `byte[] input = {(byte) '?'};` unconditionally initializes `input` to a single-byte array containing '?', regardless of `bar`. On line 59, if `inputParam` (which is `bar`) is a String, `input` is replaced with `bar.getBytes()`, but `inputParam` is also checked on line 60 for InputStream and then reassigned on line 69. The sink on line 56 is `MessageDigest.getInstance(\"SHA1\", \"SUN\")`, which is a constant algorithm string unrelated to the tainted input. Step 2 also shows that `bar` is not directly passed to the update sink; the `input` variable is overwritten by a constant or by `bar.getBytes()` after the sink creation. The algorithm is weak at runtime (SHA1 is indeed weak), but the report claims the user input is hashed, while th"
+    },
+    {
+      "case": "BenchmarkTest00469",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00479",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source 'request.getParameterMap()' is controller-provided, but the trace is incorrect: the value values[0] is assigned to 'param', then passed through ESAPI encodeForHTML and assigned to 'bar'. The sink 'response.getWriter().write(bar.toCharArray(), 0, length)' uses the encoded string 'bar', which has been HTML-encoded by ESAPI. The length is derived from bar.length(), which is safe. The write call uses the already-encoded string's character array; there is no indication that encoding is bypassed or that the character array slice leads to XSS. Since ESAPI encodeForHTML properly neutralizes HTML-special characters, and the value is not re-tainted after encoding, the path to the sink does not contain an unencoded attacker-controlled value. Therefore the XSS claim is a false positive."
+    },
+    {
+      "case": "BenchmarkTest00491",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source 'str (from input.read(input) or request.getParameterMap)' is not attacker-controlled because str is initialized to '?' and only assigned from param when inputParam is an instance of String. However, inputParam is set to param (a request parameter), and the code then checks if inputParam is an InputStream to read from it; since inputParam is a String, the InputStream branch is skipped. Therefore str remains '?' unless param is non-null and the condition on line 70 (''.equals(str)) is false, but even then str would be '?', which is a constant, not attacker-controlled. More critically, on line 53, the variable bar is overwritten using StringBuilder.replace, but bar is never used. The actual value passed to the Cookie constructor on line 71 is str, which is either '?' (constant) or the result of input.read(input) which is guarded by a check that i == -1 causes an early return; however, the read branch is never taken because inputParam is param (a String), not an InputStr"
+    },
+    {
+      "case": "BenchmarkTest00494",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00499",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source 'request.getParameterMap()' is indeed attacker-controlled in a servlet, satisfying step 1. However, step 2 reveals that the tainted value 'bar' is effectively replaced by a string literal because the code first checks if 'map' is empty, then retrieves 'values' for key 'BenchmarkTest00499' and assigns it to 'param'. There is no evidence that the attacker can influence the key 'BenchmarkTest00499' or ensure 'values' is non-null; if the request parameter is absent, 'values' is null and 'param' remains the empty string ''. Then 'bar' is set to 'param', so 'bar' is always ''. The trace incorrectly assumes 'BenchmarkTest00499' is present. Because 'bar' is '' (empty string), the concatenation 'cmd + bar' is just 'cmd', and no attacker input reaches the Runtime.exec sink. Additionally, step 3 confirms this path: the condition map.isEmpty() and values != null are not guaranteed to be true, but even on the path where param is non-empty, the trace incorrectly steps from values["
+    },
+    {
+      "case": "BenchmarkTest00517",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported finding is a false positive. Step 1: The source request.getParameterMap() is attacker-controlled (valid). Step 2: Following the exact trace, the tainted value is assigned to 'param', but 'bar' is assigned by a ternary expression: bar = (7 * 18) + num > 200 ? \"This_should_always_happen\" : param. The explanation in the finding correctly notes that (7*18)+106 = 230 which is > 200, so the condition is always true and the tainted 'param' is never used; 'bar' receives the constant string. Therefore the taint is overwritten before reaching the sink. Step 3: All branches are reachable (the condition is a constant expression evaluable at compile time, and the 'if (!map.isEmpty())' block is reachable). Step 4: Not applicable. Since the tainted data is replaced by a constant before the SQL string concatenation, there is no SQL injection vulnerability on this reachable path. The finding's own explanation contradicts the reported vulnerability, confirming it is a false positive."
+    },
+    {
+      "case": "BenchmarkTest00520",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00523",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00547",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source is request.getParameterValues(name), which is attacker-controlled, but the trace is incorrect. The value used as the format string in printf is bar = param.split(' ')[0], where param is assigned only from name when value.equals(\"BenchmarkTest00547\"). This means bar is derived from the parameter NAME, not the parameter value. However, the key issue is that param is initialized to \"\" (empty string), not null, so the condition 'if (param != null)' on line 61 is always true because an empty string is not null. Therefore bar = param.split(\" \")[0] will always execute, but since param starts as \"\", bar becomes \"\" (split of empty string yields [\"\"], so [0] is \"\"). Thus bar is a constant empty string at the sink. The reported source \"request.getParameterValues(name)\" is not actually flowing to the sink; instead bar is a constant derived from an empty string. The trace in the finding ignores the flag logic, null checks, and the initial empty string assignment, making the reported path"
+    },
+    {
+      "case": "BenchmarkTest00579",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source java.security.SecureRandom.getInstance(\"SHA1PRNG\") is attacker-controlled (via the algorithm string literal). The taint flows through getNextNumber to generator.nextBytes(barray), where barray is used via ESAPI encoder in rememberMeKey, which is then used in cookie and session attribute. As per weak-crypto/weak-random rules, SHA1PRNG is a weak/predictable RNG, and the algorithm string is exactly \"SHA1PRNG\" at runtime. All branches are reachable: the if condition at line 64 evaluates to (500/42)+196 > 200, which is 11+196=207>200, true, so bar=param and the try block executes. No sanitisation or replacement occurs on the random bytes before they are encoded and used. The finding is real."
+    },
+    {
+      "case": "BenchmarkTest00605",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "TruncatedOutput: reply cut off at max_tokens=8000 (8000 output tokens); raise --max-tokens or lower --reasoning-effort",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00609",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: reply cut off at max_tokens=3000 (3000 output tokens); raise --max-tokens or lower --reasoning-effort"
+    },
+    {
+      "case": "BenchmarkTest00615",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00617",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported source is an Http parameter, but the trace is incorrect: the param value is only used to initialize a StringBuilder and derive 'bar', which is never used as the cipher algorithm. The actual algorithm passed to Cipher.getInstance on line 56 comes from benchmark.properties via benchmarkprops.getProperty('cryptoAlg1', 'DESede/ECB/PKCS5Padding'), a constant default. The parameter is overwritten/replaced and does not reach the sink. Therefore there is no attacker-controlled input reaching the crypto sink."
+    },
+    {
+      "case": "BenchmarkTest00630",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: reply cut off at max_tokens=3000 (3000 output tokens); raise --max-tokens or lower --reasoning-effort"
+    },
+    {
+      "case": "BenchmarkTest00639",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is attacker-controlled HTTP parameter, but the trace incorrectly follows the value. The source 'scr.getTheParameter(\"BenchmarkTest00639\")' is assigned to 'param'. On the path to the sink, the value is not used as the algorithm name. Instead, the algorithm is read from a hardcoded properties file 'benchmark.properties' on line 61: 'String algorithm = benchmarkprops.getProperty(\"hashAlg2\", \"SHA5\");'. The variable 'param' and derived 'bar' are only used later for the input to md.update(input) on line 77, after being transformed (Base64 decode of Base64 encode), which does not affect the algorithm parameter. Therefore, the reported trace to the sink is factually incorrect and the vulnerability claim is a false positive."
+    },
+    {
+      "case": "BenchmarkTest00640",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source is the property file 'benchmark.properties', which is bundled with the OWASP Benchmark. It is not attacker-controlled: there is no code path that reads from an attacker-supplied request, file, or other external input source that reaches the properties-loading step. The value read is also a literal default 'SHA5' because the expression benchmarkprops.getProperty('hashAlg2', 'SHA5') uses the second argument as a fallback when the key is absent; since the property file is static and the key is never set by attacker input, the algorithm is always the safe default SHA5. Furthermore, the trace is broken: the 'algorithm' variable is not derived from 'param' (the request parameter) at all. The request parameter 'param' is assigned to 'bar' via a constant-evaluated ternary (7 * 42) - 106 > 200, which is always false (342 - 106 = 236 > 200 is actually true, but the trace claims param flows to algorithm and it does not). In any case, even if the ternary were reachable, 'bar' is only us"
+    },
+    {
+      "case": "BenchmarkTest00647",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is attacker-controlled (HttpServletRequest.getTheParameter), which is correct. However, the trace is incorrect: the source parameter is passed through org.owasp.esapi.ESAPI.encoder().encodeForHTML(param) before reaching the sink. At line 51, response.getWriter().println(bar) receives the ESAPI-encoded value. The encoding converts special HTML characters (e.g., <, >, &, \") to their safe entities, which neutralizes XSS in this context. The added explanation about ESAPI HTML encoder not fully preventing XSS inside attributes or malformed HTML is a theoretical concern but does not constitute a confirmed exploit in this code path because the encoded value is printed directly without any further processing that would re-introduce risk. The X-XSS-Protection header is a separate mitigation concern but does not affect the validity of the XSS claim for this sink. Since the tainted value is properly encoded before reaching the sink, the vulnerability is rejected as a false posi"
+    },
+    {
+      "case": "BenchmarkTest00668",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00669",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The if condition at line 52 evaluates (7 * 42) - 86 = 188, which is not > 200, so the else branch is indeed taken and bar = param (untrusted). However, the sink is request.getSession().putValue(bar, \"10340\"). In Java, HTTP session objects use put(String key, Object value), not putValue. The report names a non-existent method putValue; the actual method signature is put(String, Object). More importantly, looking at the actual code, putValue does not exist in javax.servlet.http.HttpSession, so the reported sink cannot execute as described. The trace assumes a method that is not present in the standard Servlet API, making this a false positive based on an incorrect sink specification."
+    },
+    {
+      "case": "BenchmarkTest00683",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00758",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00770",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source parameter values[0] is attacker-controlled via request.getParameterValues. The trace follows the data: values[0] is assigned to param, then added to valuesList (after a 'safe' string), then the first element (the safe string) is removed, leaving param as the first element (index 0). bar = valuesList.get(0) therefore retrieves param, which is concatenated directly into an SQL string without sanitization or parameterization before being passed to statement.addBatch(sql). All branches are reachable: values is null or length 0 sets param to empty string, but the if (param != null) block still executes because param is at least the empty string (a non-null String). The code inside the if block is always entered when values is not null, which is a common case for HTTP requests. The sink is statement.addBatch(sql), which executes the raw SQL string. This is a classic SQL injection vulnerability."
+    },
+    {
+      "case": "BenchmarkTest00821",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00860",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The analyst's explanation misidentifies the control flow. The code adds 'param' at index 1, then removes index 0 ('safe'), and assigns bar = valuesList.get(1). After removal of index 0, the list contains elements at original indices 1 and 2: param and moresafe. Therefore valuesList.get(1) returns 'moresafe', not param. The untrusted input is never assigned to bar; bar is either the initial 'alsosafe' (when param is null) or 'moresafe' (when param is non-null and the block executes). The sink string concatenation uses bar, which is never tainted by attacker input. All branches on the path are reachable, but the data flow does not reach the sink as claimed."
+    },
+    {
+      "case": "BenchmarkTest00872",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source 'param' is not directly attacker-controlled in the context of the sink because the sink line 51 assigns a constant byte array input = {(byte) '?'} on line 52, which overwrites the later use of 'bar' (derived from param) on line 53-54. The trace in the finding skips this overwrite. The actual value passed to md.update(input) on line 66 is the hardcoded single-byte array {(byte) '?'}, not the user-supplied input. Therefore the claimed SHA1 weakness on untrusted input is a false positive."
+    },
+    {
+      "case": "BenchmarkTest00892",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00903",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00905",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported source is not attacker-controlled. The source is 'HttpServletRequest parameter from SeparateClassRequest.getTheValue(\"BenchmarkTest00905\")', but the analysis incorrectly assumes the parameter name is derived from user input. The actual code passes a hardcoded string literal \"BenchmarkTest00905\" as the key to getTheValue. This means the value retrieved is from a request parameter named literally 'BenchmarkTest00905', which is a fixed developer-defined key, not an attacker-controlled arbitrary parameter. Without evidence that the client can supply its own parameter name to this key, the source is not attacker-controlled. Even if the parameter name were attacker-controlled, the trace incorrectly states the non-Windows path executes cmd + bar inside a String[] args array; in reality, the concatenation happens before array construction (args = new String[] {a1, a2, cmd + bar}), so there is no array-element injection, only a single argument string. More critically, the source is"
+    },
+    {
+      "case": "BenchmarkTest00937",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00941",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "Step 1: The source is HttpServletRequest.getTheValue('BenchmarkTest00941'), which is attacker-controlled. Step 2: The trace claims the tainted value goes through a Base64 decode/encode round-trip before reaching the sink. However, examining line 49-53, the code encodes the raw param bytes to Base64 and then immediately decodes that Base64 back to a byte array, reconstructing the original byte sequence (param.getBytes()). This is an identity transformation: Base64.encodeBase64(param.getBytes()) produces a Base64 string, and Base64.decodeBase64(...).toString() (via new String(...)) reconstructs the original bytes. Therefore, the resulting 'bar' value is identical to the original 'param'. There is no sanitization or removal of XPath metacharacters. But the critical issue is the trace: the analysis claims the value goes to 'xp.compile(expression)' at line 73, yet the actual sink is at line 73 on the result of xp.compile(expression).compile(...).evaluate(...), not xp.compile itself. More im"
+    },
+    {
+      "case": "BenchmarkTest00948",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00955",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00964",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00980",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The alleged source is not attacker-controlled: on line 37 a hardcoded literal cookie is created and added to the response before the request is ever evaluated. The trace claims the cookie value flows from request.getCookies() via theCookies and theCookie.getValue(), but the code only reads cookies on lines 54-64 without ever setting a cookie named 'BenchmarkTest00980' on the request side. The source is therefore benign or irrelevant, and the path to the sink is not reachable with attacker-controlled data."
+    },
+    {
+      "case": "BenchmarkTest00987",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest00993",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The tainted value from the cookie undergoes multiple overwrites and transformations before reaching the sink. Specifically: 1) The cookie value is assigned to 'param' only if the cookie name matches 'BenchmarkTest00993'; otherwise, 'param' remains the constant string 'noCookieValueSupplied'. 2) In Test.doSomething, 'bar' is initialized to the constant 'alsosafe'. Only if 'param' is non-null does it enter a code path where 'bar' gets reassigned to valuesList.get(1). 3) In the list manipulation, 'valuesList.add("
+    },
+    {
+      "case": "BenchmarkTest00996",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The trace incorrectly assumes a Base64 round-trip sanitizes the input, but it actually preserves shell syntax and SQL metacharacters, which would support sqli. However, the claimed source theCookie.getValue() is not attacker-controlled because the code path that reaches the sink requires a cookie named 'BenchmarkTest00996' to exist and match; in the same doPost flow, the code first sets exactly that cookie in the response via response.addCookie(userCookie) during the prior GET request, but the POST handler reads request.getCookies() which would only contain cookies sent by the client. The cookie value in the GET response is set to a hardcoded string containing SQL syntax ('verifyUserPassword%28%27foo%27%2C%27bar%27%29'), but there is no evidence the client actually sends this cookie back in the POST request. More critically, on the analyzed POST path, the variable 'param' is initialized to the hardcoded default 'noCookieValueSupplied' and only overwritten inside the if (theCookies != n"
+    },
+    {
+      "case": "BenchmarkTest01020",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01027",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01055",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01064",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: reply cut off at max_tokens=3000 (3000 output tokens); raise --max-tokens or lower --reasoning-effort"
+    },
+    {
+      "case": "BenchmarkTest01074",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The finding incorrectly conflates two independent issues. The source (request.getHeader('BenchmarkTest01074')) is indeed attacker-controlled, but the trace shows it flows to Test.doSomething and is never used again in the subsequent code on the reachable path. More importantly, the sink is SecureRandom.getInstance('SHA1PRNG').nextFloat(), which is a weak-crypto/weakrand issue based solely on the algorithm name; however, the explanation acknowledges the untrusted header value is not actually used in the random generation. The task requires checking if the tainted value reaches the sink without being overwritten or replaced. In this case, the value 'param' is passed to doSomething where it is split and the result is assigned to local 'bar', which is then returned but never assigned or used after the call on line 51. After line 51, 'param' is not referenced again before the SecureRandom sink on line 54. Therefore the tainted value does not reach the sink, and even if it did, the weak-cryp"
+    },
+    {
+      "case": "BenchmarkTest01101",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01119",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "1. The claimed source: request.getHeaders(name) returns header values, but the trace claims the first non-standard header name is passed as `param` to `doSomething`. The source in the trace is `request.getHeaders(name)`, which is an enumeration of values, but the code assigns `param = name` (the header name) and passes `param` to `doSomething`. The finding conflates header values with the header name. More critically, 2. Following the dataflow: `param` (the header name) reaches `doSomething` as `param`, but inside `doSomething` the switch uses `switchTarget = guess.charAt(2)`, which is a constant 'C'. The switch cases are 'A', 'B', 'C', 'D'. The switchTarget is 'C', so the case 'C' (and 'D') executes, assigning `bar = param`. However, `bar` is returned and assigned to `bar` at line 61, but `bar` is never used further in `doPost`. The sink at line 63/64 is `java.lang.Math.random()` generating `rememberMeKey`; this is independent of `param` or `bar`. The source value does not reach the s"
+    },
+    {
+      "case": "BenchmarkTest01142",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The condition on line 82 is a constant expression (7*42)-86 = 194, and 194 > 200 is false. Therefore the else branch (bar = param) is taken, but the trace incorrectly claims the condition is constant false causing the if-block to be taken. Actually, when the condition is false, bar = param (the untrusted header name). However, the claimed source is 'request.getHeaders(name)' which enumerates untrusted header values, but the code actually uses the header name (from request.getHeaderNames()) not the values (request.getHeaders(name)). The source is actually the first non-standard header *name*, not a value. More critically, the sink puts this into the session under key 'userid'. While this stores attacker-controlled data in the session, the finding's trace is internally inconsistent: it says the condition is constant false so bar = param, but then claims this leads to putValue. The trace is confused about control flow. The real issue is that param is assigned the header name, which is unt"
+    },
+    {
+      "case": "BenchmarkTest01154",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01186",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01207",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01222",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01223",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01225",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The XPath injection source is the HTTP header named \"BenchmarkTest01225\", which is attacker-controlled. The value flows through headers.nextElement() into param, then URLDecoder.decode, then to Test.doSomething. In doSomething, bar is assigned the constant \"This_should_always_happen\" because (7*18)+106 = 232 > 200. This means the untrusted header value never reaches the XPath expression sink. The finding is a false positive; the sink uses a constant."
+    },
+    {
+      "case": "BenchmarkTest01238",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01241",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source HttpServletRequest.getParameter(BenchmarkTest01241) is attacker-controlled. However, the tainted value is passed through Base64.encodeBase64 -> Base64.decodeBase64, which is an identity encoding/decoding operation (for the same charset and no truncation). This yields the original bytes. Then the result is assigned to 'bar' and concatenated directly into the LDAP filter string at line 54: '(&(objectclass=person))(|(uid=' + bar + ')(street={0}))'. The trace incorrectly shows the filter as '(&(objectclass=person))(|(uid=...' which is incomplete, but the actual code constructs a longer string. More critically, the Base64 round-trip does NOT sanitize or encode the value for LDAP injection; it simply reconstructs the original input. Therefore the sink InitialDirContext.search is fed with a filter containing attacker-controlled data with no sanitization. However, the trace claims the filter string ends with '(&(objectclass=person))(|(uid=', which does not match line 54 (the"
+    },
+    {
+      "case": "BenchmarkTest01242",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: reply cut off at max_tokens=3000 (3000 output tokens); raise --max-tokens or lower --reasoning-effort"
+    },
+    {
+      "case": "BenchmarkTest01251",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01283",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01285",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is an HTTP parameter, which is attacker-controlled. However, the trace incorrectly assumes that the returned bar equals the attacker-controlled param. In doSomething, a local variable bar is initialised to \"\". If param is non-null, valuesList is populated with [\"safe\", param, \"moresafe\"], the first element is removed (leaving [param, \"moresafe\"]), and then valuesList.get(0) returns param, which is assigned to the local bar. The outer method returns this bar. But the trace claims \"the first safe element is removed, and then the second element (bar) is retrieved directly from the parameter value without sanitization.\" The logic does assign bar = param, yet the explanation mistakenly describes the retrieval as the second element after removal being the param value, which is actually the first remaining element. More critically, the execution path to r.exec(cmd + bar) is only reachable when osName.indexOf(\"Windows\") != -1 (line 50-51), which is a constant string check on"
+    },
+    {
+      "case": "BenchmarkTest01287",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source at line 43 (request.getParameter) is attacker-controlled, satisfying point 1. However, following the exact dataflow path to the sink at line 57, the tainted value is first passed to Test.doSomething (line 46), where it is Base64-encoded then immediately Base64-decoded (lines 75-78). This round-trip is a no-op that leaves the original input unchanged, but the value assigned to 'bar' is then placed into the environment array argsEnv (line 52) and passed to Runtime.exec (line 57). The explanation incorrectly suggests this leads to OS command injection via environment variables; in reality, environment variables cannot be used to inject additional commands into the exec invocation because the command and argument array args is fixed at line 51 with a single element containing a hardcoded insecure OS command string, and the environment array only provides environment variables, not executable arguments. Therefore the sink is not exploitable for command injection as claime"
+    },
+    {
+      "case": "BenchmarkTest01302",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01316",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The taint path from request.getParameter to the xp.evaluate sink is blocked by a constant assignment. The arithmetic condition (500 / 42) + 196 evaluates to 91.666..., which is not greater than 200, so the else branch executes on all reachable paths, assigning the constant string \"This should never happen\" to bar. The parameter value never reaches the XPath expression at line 62. The reported finding incorrectly assumes the true branch is reachable."
+    },
+    {
+      "case": "BenchmarkTest01325",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported finding for crypto/weak-crypto is incorrect because the weak algorithm \"DES\" is used in a code path that is not reachable as the claimed source input. Specifically: (1) The source is request.getParameterMap().get(\"BenchmarkTest01325\")[0], which is attacker-controlled. (2) The taint flows through doSomething to map39183.get(\"keyB-39183\") and then to inputParam, then to input bytes. (3) However, the weak DES KeyGenerator on line 60 is invoked unconditionally on every execution, independent of the attacker-controlled param. The sink for weak-crypto should be evaluating whether the algorithm string itself is weak; here the algorithm for Cipher.getInstance comes from a hardcoded properties default \"DESede/ECB/PKCS5Padding\" and line 56 loads it from a resource stream, not from user input. The trace incorrectly conflates weak-crypto on line 57 with line 60. The actual weak algorithm DES is used for key generation on line 60, but this is a static weak-crypto issue present regardle"
+    },
+    {
+      "case": "BenchmarkTest01339",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01380",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01397",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01403",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01438",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported source 'request.getParameterValues(name)' is not directly attacker-controlled in the vulnerable path because the code enters the inner 'if' block only when value.equals('BenchmarkTest01438') is true, which constrains the input to exactly that string literal. The path to the XSS sink (response.getWriter().write at line 63) is reachable only when the attacker sends a request parameter name equal to the value 'BenchmarkTest01438' and a value equal to the same literal; however, even then, the variable 'param' is assigned the parameter NAME (not the value), and then it undergoes a chain of transformations: appended to a StringBuilder, mapped into a HashMap and retrieved, substring, Base64 encode/decode, split, and finally passed via reflection to thing.doSomething(). None of these steps are sanitisation for HTML output, but the critical issue is that the claimed source is not attacker-controlled freely: the equals check acts as a whitelist/perimeter check that forces the value "
+    },
+    {
+      "case": "BenchmarkTest01446",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01454",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01456",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01465",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: reply cut off at max_tokens=3000 (3000 output tokens); raise --max-tokens or lower --reasoning-effort"
+    },
+    {
+      "case": "BenchmarkTest01472",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01478",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claim is a false positive. The source 'HTTP request parameter name' (name from request.getParameterNames()) is only assigned to param when the corresponding parameter value equals the constant string 'BenchmarkTest01478'. On the reachable path, the condition (7 * 42) - num > 200 evaluates to 502 > 200, which is true, so the ternary operator assigns the constant string 'This should never happen' to bar, overwriting the untrusted param. Therefore the tainted value does not reach the XPath sink at line 79-80."
+    },
+    {
+      "case": "BenchmarkTest01479",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01482",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01487",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "1) The claimed source is param, which comes from request.getTheParameter, but the analyst's trace claims the value flows through test.doSomething into a HashMap and back out; however, the code shows the value is put as map78614.put(\"keyB-78614\", param) and then immediately overwritten by bar = (String) map78614.get(\"keyA-78614\"), so the tainted value from param is never returned. The sink line 55 (Cipher.getInstance) only uses hardcoded constants for algorithm and provider; inputParam is set from bar, which is 'safe!', a constant. Therefore, the path from the attacker-controlled source to the cipher input is broken by overwrite/replacement, making the claimed taint path infeasible. 2) The trace incorrectly asserts the tainted value reaches the cipher input; in reality input is initialized to {(byte) '?'} and then, if inputParam is a String, input = ((String) inputParam).getBytes(); but inputParam is bar = 'safe!', not param. 3) All branches are reachable but irrelevant because the tain"
+    },
+    {
+      "case": "BenchmarkTest01498",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported source is HttpServletRequest.getTheParameter(\"BenchmarkTest01498\"), but the code uses org.owasp.benchmark.helpers.SeparateClassRequest, which wraps the underlying HttpServletRequest.getTheParameter internally. The taint path claims the parameter flows directly from HttpServletRequest.getTheParameter to the sink; however, the actual call is via scr.getTheParameter, and the finding description conflates the underlying helper with the raw HttpServletRequest method. More critically, the trace in the explanation includes Base64.decodeBase64(Base64.encodeBase64(param.getBytes())) which does appear in the code, but the 'bar' variable is initialized on line 78 to an empty string and only assigned inside the if (param != null) block on line 79-85. The trace omits this initialization, implying an unconditional flow that does not exist. However, even assuming param != null, the claimed trace 'param from request -> scr.getTheParameter -> doSomething(param) -> Base64.decodeBase64(Base6"
+    },
+    {
+      "case": "BenchmarkTest01501",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01507",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: repair reply cut off at max_tokens=3000"
+    },
+    {
+      "case": "BenchmarkTest01512",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source 'param' is obtained from an HTTP request parameter, which is attacker-controllable, so step 1 passes. However, step 2 fails: the value is not simply reflected; inside Test.doSomething, bar is initially assigned param, but when param.length() > 1, a StringBuilder is created and bar is overwritten with sbxyz76583.replace(...).toString(). The replace call uses param.length() - 'Z'.length() (which is param.length() - 2) as the begin index and param.length() as the end index, so it replaces the last 2 characters of param with 'Z'. The resulting string still contains most of the original param content, but it is a derived value, not the raw param. More critically, for an XSS sink, the sink is response.getWriter().printf(bar, obj). The explanation claims that because bar may contain %s etc., it could lead to injection, but the actual sink is printf with a format string. In Java, response.getWriter().printf(String format, Object... args) writes the formatted string to the response w"
+    },
+    {
+      "case": "BenchmarkTest01516",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "ProviderBlocked: HTTP 403 from gateway at https://api.sarvam.ai/v1/chat/completions (request body rejected)",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01522",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source HttpServletRequest.getTheParameter('BenchmarkTest01522') is attacker-controlled. However, the taint path to the sink Cookie.setSecure does not exist: the sink is a boolean setter on the cookie object and does not consume the cookie value. The actual sink that could be vulnerable is response.addCookie or cookie construction, where str is assigned. At line 65, str is derived from param (which is attacker-controlled) but is first conditionally set to 'No cookie value supplied' if empty (line 64). More critically, the reported trace incorrectly claims ESAPI.encodeForHTML is applied to param before reaching the cookie; in reality, bar = new Test().doSomething(request, param) only affects the local variable bar, not str. The variable str is only assigned from param at line 53 if inputParam is a String (it always is), and then is used directly in Cookie constructor at line 65. The explanation correctly notes that setSecure is a boolean flag and does not sanitize the value, but the "
+    },
+    {
+      "case": "BenchmarkTest01523",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01561",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01568",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01577",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01604",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01616",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01689",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01692",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01732",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source 'request.getQueryString()' is indeed attacker-controlled, but following the exact dataflow path to the sink at line 77, the tainted value is overwritten by a constant on every reachable branch. The expression at line 96 evaluates to true because 7*18 + 106 = 138 + 106 = 244 > 200, so 'bar' is always assigned the constant string 'This_should_always_happen'. Therefore the tainted param never reaches the sink, and the SQL injection is not achievable on any reachable path."
+    },
+    {
+      "case": "BenchmarkTest01734",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: reply cut off at max_tokens=3000 (3000 output tokens); raise --max-tokens or lower --reasoning-effort"
+    },
+    {
+      "case": "BenchmarkTest01735",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01736",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: repair reply cut off at max_tokens=3000"
+    },
+    {
+      "case": "BenchmarkTest01750",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The finding traces source 'BenchmarkTest01750' through param to bar and into fileName. However, the source is obtained via scr.getTheValue(\"BenchmarkTest01750\"), which is an HTTPServletRequest parameter getter. While HttpServletRequest is attacker-controlled, the value passed as the key 'BenchmarkTest01750' is a hardcoded string literal in the source. The path then goes through doSomething -> thing.doSomething(param). The file name construction uses org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar. To confirm the vulnerability, one must verify that 'bar' is not overwritten, replaced, or sanitized before use. In the provided code, 'bar' is assigned once from thing.doSomething(param) and is not sanitized before concatenation with TESTFILES_DIR. However, the trace includes an implicit assumption that the inner class 'Test' and 'thing.doSomething' propagate the untrusted value without modification. Without the implementation of ThingFactory.createThing() and ThingInterface.doSomething"
+    },
+    {
+      "case": "BenchmarkTest01755",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01760",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01763",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is attacker-controlled (HttpServletRequest), which is true. However, the taint path to the sink does not end with a vulnerability. The trace is param = scr.getTheValue(\"BenchmarkTest01763\") \u2192 bar = new Test().doSomething(request, param) \u2192 doSomething \u2192 thing.doSomething(param) \u2192 MessageDigest.getInstance(\"SHA-256\") with input built from bar. At line 50, the code creates a MessageDigest instance using the constant string \"SHA-256\", which is a strong algorithm; no weak hash vulnerability exists. The actual input bytes (from bar) are used only to update the digest, but the category is 'hash'. The finding misclassifies this: SHA-256 is not weak, and there is no injection or sanitization issue at the hash sink itself. The code does correctly encode the hash output and HTML-encode the input before echoing, but the reported sink is specifically about the hash algorithm being weak, which is false. Therefore the finding is a false positive."
+    },
+    {
+      "case": "BenchmarkTest01764",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01768",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01785",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source is a call to java.util.Random().nextInt() which is a non-attacker-controlled value (random). The trace claims the tainted value reaches rememberMe.setValue(), but in the actual code the value is assigned to rememberMeKey, then used to construct a Cookie object via rememberMe = new Cookie(cookieName, rememberMeKey); there is no rememberMe.setValue() call. More importantly, the sink is inside the else branch (lines 74-93) which only executes when foundUser is false; however the code first checks cookies in the request and only sets the remember-me cookie if no matching cookie is found. The path to the sink is reachable, but the claim about the method name rememberMe.setValue() is factually wrong and the source is not attacker-controlled. The real issue is the use of java.util.Random for a remember-me token, but the reported trace and sink method are incorrect."
+    },
+    {
+      "case": "BenchmarkTest01789",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01815",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01821",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is not attacker-controlled; the value is obtained via SeparateClassRequest.getTheValue(\"BenchmarkTest01821\") which reads a request parameter, but the parameter name is hardcoded in the source as \"BenchmarkTest01821\" and no evidence is provided that this parameter is supplied by an attacker. More importantly, line 89 computes (7*42)-86 = 188, and 188 > 200 is false, so the else branch (bar = param) executes. However, the trace incorrectly states the condition evaluates to false so the else branch executes, which is correct, but the explanation says the else branch is always taken because the condition is a constant false. In fact, the condition is constant false, meaning bar = param is always assigned. The tainted value reaches the sink unsanitized in expression construction. Yet, the claimed source is not confirmed as attacker-controlled based on the provided code snippet alone; the parameter name is fixed and there is no validation. However, the deeper issue is that"
+    },
+    {
+      "case": "BenchmarkTest01831",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01855",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01872",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "TruncatedOutput: reply cut off at max_tokens=8000 (8000 output tokens); raise --max-tokens or lower --reasoning-effort",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01883",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01892",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01894",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01905",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01911",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01931",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is request.getHeader(\"BenchmarkTest01931\"), which is attacker-controlled. However, following the exact propagation path: the header value is assigned to param, URL-decoded, then passed to doSomething. In doSomething, the value flows through a StringBuilder, replace, HashMap put/get, substring, Base64 encode/decode, split, and reflection via ThingFactory.createThing(). The returned string 'bar' is assigned to the local variable bar at line 51. The weakrand sink at line 53 uses a freshly instantiated java.util.Random().nextFloat() which is completely independent of the 'bar' variable or any prior value. The tainted header value does not reach the weakrand sink; the two streams are unrelated. Therefore the finding is a false positive."
+    },
+    {
+      "case": "BenchmarkTest01935",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source 'request.getHeader(\"BenchmarkTest01935\")' is not attacker-controlled in the context of cookie value assignment because the sink uses the local variable 'str' (lines 53-67), which is derived from 'param' only if 'inputParam' is an InputStream, but the request header value is never passed as an InputStream. The header value is assigned to 'param', then URL-decoded, then passed to 'doSomething', whose return value 'bar' is returned. However, 'bar' is not used to set the cookie value; instead, the cookie value 'str' is initialized from 'param' via a branch that checks if inputParam is a String (true), so 'str' = param. The trace incorrectly claims the header value flows through doSomething, StringBuilder, map, Base64, split, and reflection to reach the cookie. In reality, the doSomething call and its internal transformations do not influence 'str' at all. Therefore, the tainted value is not used at the cookie sink; the cookie value comes directly from 'param' without the"
+    },
+    {
+      "case": "BenchmarkTest01959",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The trace provided is inconsistent with the actual code. The source is request.getHeader(\"BenchmarkTest01959\"), which is attacker-controlled. However, the sink is request.getSession().setAttribute(\"userid\", bar), where bar is assigned from (String) map4095.get(\"keyB-4095\") on line 71, but immediately overwritten on line 72 with (String) map4095.get(\"keyA-4095\"), which returns the hardcoded constant \"safe!\". The tainted value from the header is stored in the map but then read back and immediately replaced by a constant. Therefore, the value stored in the session attribute is \"safe!\", not the attacker-controlled header value. The trace incorrectly claims the header value flows to the sink; in reality, it is overwritten before the sink. Additionally, the explanation mischaracterizes the trust boundary: the session attribute is printed with HTML encoding, further mitigating any impact. The claimed path is not valid because the final assignment to bar overwrites the tainted value."
+    },
+    {
+      "case": "BenchmarkTest01972",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source is the attacker-controlled request header \"BenchmarkTest01972\", which is read without any validation. The taint trace is direct: the header string is URL-decoded, passed to doSomething(request, param) which returns it unchanged as bar, then concatenated into an SQL string. The sink is statement.execute(sql, new String[] {\"username\", \"\"password\"}), which receives the raw concatenated SQL. No sanitisation, replacement, or encoding occurs on the path. The branch on line 44 is always reachable because the header read does not depend on a constant condition; it simply checks for null. All branches are reachable. The vulnerability is a classic SQL injection."
+    },
+    {
+      "case": "BenchmarkTest01981",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported issue is a false positive regarding injection of attacker-controlled data into the crypto algorithm. The source (HTTP header) is assigned to 'param', but 'param' is never used in the algorithm string; the algorithm is loaded from benchmark.properties with a fixed default 'DESede/ECB/PKCS5Padding'. The trace incorrectly claims the parameter flows into the algorithm. The condition (500/42)+196 > 200 evaluates to 23 > 200? Wait, 500/42 = 11 (integer division), +196 = 207, which is >200, so the branch assigning bar = param is always reached. However, 'bar' is assigned param but 'bar' is never used in the algorithm. The algorithm string is a constant fallback. Therefore, the source is attacker-controlled but does not reach the sink. The vulnerability claim of weak crypto due to parameter injection is invalid; the default weak ECB algorithm is indeed weak, but the finding conflates it with a nonexistent injection. The task requires confirming only if vulnerability is real on a r"
+    },
+    {
+      "case": "BenchmarkTest01986",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest01994",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source is request.getHeaders() which is attacker-controlled. The trace correctly follows the data flow: param = name (line 54) -> doSomething(request, param) (line 61) -> thing.doSomething(param) (line 131) -> bar = thing.doSomething(param) (line 132). The param is a header name but it is then passed to doSomething and used as input to the hash. The code uses hardcoded \"sha-384\" which is a strong hash, so this is not a weak hash. The pattern hit is misleading."
+    },
+    {
+      "case": "BenchmarkTest02007",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "TruncatedOutput: repair reply cut off at max_tokens=8000",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02010",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02011",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source (request.getHeaders(name) from request.getHeaderNames()) is attacker-controlled, but the trace does not reach the sink. At line 54, param is assigned the header name string, not the header values. At line 61, doSomething(request, param) is called; inside doSomething, param is used only to build a string literal (bar = param + '_SafeStuff'), with no security-sensitive use. The weak randomness finding at line 64 uses Hardcoded/predefined algorithm 'SHA1PRNG' via SecureRandom.getInstance(\"SHA1PRNG\").nextDouble(). This call is independent of param and any attacker input; the header name does not influence the random value generation. The finding is a false positive from a pattern matcher flagging the weak algorithm string, unrelated to the untrusted input path. No taint from the request reaches the random generation sink, and the algorithm is indeed weak but not exploitable via the reported source. Therefore, reject."
+    },
+    {
+      "case": "BenchmarkTest02015",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02023",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source 'request.getHeaders(\"BenchmarkTest02023\")' is a fixed header name, not attacker-controlled by default. More critically, even if headers were attacker-controlled, the algorithm string read from 'benchmark.properties' (line 59) is completely disconnected from the user-supplied 'param'. The trace incorrectly claims 'param = bar -> inputParam = bar -> ... -> c.doFinal(input)' as the source for the algorithm selection, but line 60 uses 'algorithm' from Properties, not 'bar' or 'inputParam'. The source 'param' is only used for encryption input after the algorithm is chosen. There is no data flow from the reported headers/param to the Cipher.getInstance(algorithm) call. The explanation incorrectly states the algorithm string is read from benchmark.properties but then used directly from a user variable; in reality the two are independent. Therefore the claimed vulnerability path is factually wrong and the sink is not tainted by attacker input."
+    },
+    {
+      "case": "BenchmarkTest02025",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02036",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "verifier output unusable: reply cut off at max_tokens=3000 (3000 output tokens); raise --max-tokens or lower --reasoning-effort"
+    },
+    {
+      "case": "BenchmarkTest02064",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02065",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02104",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02114",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source at line 43 (request.getParameter) is attacker-controlled, but the trace correctly shows that the tainted value is overwritten by a constant before reaching the sink. In doSomething, when param != null, a list [\"safe\", param, \"moresafe\"] is built. remove(0) yields [param, \"moresafe\"]. However, bar = valuesList.get(1) assigns the constant string \"moresafe\", not the parameter. When param == null, bar = \"alsosafe\". Thus in all cases bar is constant and the filter string built at line 54 is constant, so no untrusted data reaches idc.search at line 62. The claim of ldapi injection is a false positive."
+    },
+    {
+      "case": "BenchmarkTest02115",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source 'request.getParameter(\"BenchmarkTest02115\")' is attacker-controlled. However, the tainted value 'param' is overwritten before reaching the sink. In doSomething (lines 107-119), 'bar' is initialized to the constant string 'safe!' (line 110). Then 'map89109' is populated with the user param under keyB-89109, but subsequently 'bar' is reassigned to map89109.get(\"keyA-89109\") (line 116), which is the constant 'a_Value' (line 113). The claimed trace incorrectly asserts that the user-controlled value flows through map89109.get(\"keyB-89109\") into 'bar'; instead, 'bar' receives the constant value from keyA-89109. Therefore the sink at line 54 uses a constant filter, not an attacker-controlled value, and the path is NOT a true LDAP injection vulnerability."
+    },
+    {
+      "case": "BenchmarkTest02119",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "TruncatedOutput: reply cut off at max_tokens=8000 (8000 output tokens); raise --max-tokens or lower --reasoning-effort",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02123",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported trace contains a method call that does not exist in the source code. The source code defines a local variable named 'param' in doPost, but the finding claims the returned value from 'doSomething(param)' is assigned to 'bar'. This is incorrect; in the source, 'bar' is assigned directly from the return value of 'doSomething(request, param)' without an intermediate 'thing.doSomething(param)' call. However, even if the trace were corrected, the sink uses java.io.PrintWriter.format (or response.getWriter().format), which for a format string with %1$s and %2$s and an Object array performs printf-style formatting. In Java, Format.format on an Object array will invoke toString() on the elements. The 'bar' value is placed into an Object array as the second element, and the format string interpolates it via %2$s. This is not a direct HTML sink; it writes to the response writer using a format that writes to the underlying writer. The key issue is whether this constitutes XSS: the res"
+    },
+    {
+      "case": "BenchmarkTest02153",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported source is request.getParameter(\"BenchmarkTest02153\"), which is indeed attacker-controlled. However, following the exact trace: param is assigned to a82592, then appended to a StringBuilder and modified with replace() before being put into a HashMap and retrieved. The critical observation is on line 90: String g82592 = \"barbarians_at_the_gate\"; // This is static so this whole flow is 'safe'. This variable is then passed to thing.doSomething(g82592) on line 91, and the result is assigned to bar on line 93. The value of param (the tainted source) is entirely discarded after line 71; it does not reach the sink. The sink r.exec(args, argsEnv, ...) uses argsEnv = {bar} (line 52), where bar is derived solely from the static string g82592, making the command execution path untainted. Therefore, the claimed propagation through doSomething() to env vars does not occur."
+    },
+    {
+      "case": "BenchmarkTest02160",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is request.getParameter(\"BenchmarkTest02160\"), which is attacker-controlled. However, tracing the exact path to the sink (java.security.SecureRandom.getInstance(\"SHA1PRNG\") at line 49), the value from request.getParameter is only stored in map25458 under key 'keyB-25458' and then retrieved once into variable 'bar', but immediately overwritten by map25458.get(\"keyA-25458\") which returns a constant string \"a_Value\". Thus the tainted value is overwritten/replaced by a safe constant before any use. Moreover, the untrusted parameter does not influence the instantiation of SecureRandom at all; the sink uses a hardcoded algorithm string \"SHA1PRNG\" unrelated to the param. Therefore the data flow from source to sink is broken, and the finding is a false positive because the weak-rand sink is not fed by attacker-controlled input on a reachable path."
+    },
+    {
+      "case": "BenchmarkTest02187",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source at line 43 (request.getParameter(\"BenchmarkTest02187\")) is attacker-controlled, but the path to the sink is blocked by a constant-value switch on line 70. The switch condition uses guess.charAt(2), where guess is the constant literal \"ABC\", making switchTarget a constant character 'C' (index 2). The only reachable case is case 'C', which assigns bar = param, so the trace appears valid. However, the trace provided in the finding incorrectly labels the switch target as variable-driven; the actual control flow is constant, but since case 'C' is always selected and bar = param is indeed returned, the value does reach the sink. Wait, re-evaluating: the trace is technically correct in outcome (param reaches sink), but the explanation mischaracterizes the switch as variable-based. More critically, the finding is a true positive for SQL injection on a reachable path. Actually, reassessing: the switch is constant, case 'C' is reachable, bar = param, so SQL is built with param"
+    },
+    {
+      "case": "BenchmarkTest02189",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "1. The claimed source is request.getParameter(\"BenchmarkTest02189\"), which is attacker-controlled. 2. The trace claims param is passed to doSomething(request, param) and doSomething returns param as bar. However, inline inspection of the code shows doSomething simply assigns param to local variable bar and returns it unchanged. The expression construction on line 62 is \"/Employees/Employee[@emplid='\" + bar + \"']\"; bar originates from doSomething, which returns param unchanged. Therefore the tainted value reaches the sink xp.compile(expression).evaluate(xmlDocument, ...). 3. All branches are reachable: param is obtained from request; the if (param == null) param = \"\"; branch is reachable. 4. For weak-crypto, weak-hash, weak-random and cookie findings: N/A. The vulnerability appears real on a reachable path: XPath injection is possible because user input is concatenated into an XPath expression without sanitization. The finding should be confirmed."
+    },
+    {
+      "case": "BenchmarkTest02204",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02247",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02262",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02263",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02281",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source value is not attacker-controlled in a meaningful way for SQL injection: the code extracts the first element of parameter array values[0], but the parameter name 'BenchmarkTest02281' is fixed and the code does not handle multiple parameters or array indices. More critically, the trace claims a line 56 sink assignment but line 56 is the JDBCtemplate.queryForMap(sql) call itself, not an assignment. The real issue is that the source variable `param` is initialized as an empty string and only assigned from `values[0]` inside a null check; however, the trace and explanation misrepresent the flow: `bar = doSomething(request, param)` returns `bar = param` (a copy), so there is no additional transformation. The SQL string is constructed by concatenating `bar` directly into the query, which is indeed unsanitized. BUT the claimed source expression `request.parameterMap().get(\"BenchmarkTest02281\")[0]` is not exactly what the code does: the code uses `map.get(\"BenchmarkTest02281\")` which"
+    },
+    {
+      "case": "BenchmarkTest02298",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02303",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02306",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02339",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported securecookie finding is a false positive. Step 1: The source request.getParameterValues(name) is attacker-controlled (potential XSS/RFI). Step 2: However, the tainted value flows through multiple transformations. The string 'param' is assigned from the parameter name only when a value equals the hardcoded constant 'BenchmarkTest02339' (line 52), which is a fixed string, not attacker-controlled data. Then, inputParam is set to param (line 64). In the if(inputParam instanceof String) block (lines 65-67), str is assigned from inputParam, but this block is only entered if inputParam is a String instance\u2014which it always is, so str = param. Crucially, doSomething(request, param) is called on line 60 before any cookie is created. In doSomething, if param != null, a List is built and the first element is removed, then bar = valuesList.get(1). Since valuesList.add('safe'), valuesList.add(param), valuesList.add('moresafe'), and remove(0), valuesList becomes ['param', 'moresafe'], so"
+    },
+    {
+      "case": "BenchmarkTest02377",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source HttpServletRequest is attacker-controlled. The trace: request -> scr.getTheParameter('BenchmarkTest02377') -> param -> doSomething(request, param) -> bar = param -> returned bar -> new java.io.File(bar, '/Test.txt'). No sanitization or encoding occurs on param between the source and the sink. doSomething simply returns param unchanged. All branches are reachable (doPost calls doSomething unconditionally, and doSomething always returns bar). The taint reaches the File constructor directly. This is a confirmed path traversal / insecure file handling vulnerability."
+    },
+    {
+      "case": "BenchmarkTest02385",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02436",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02446",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02466",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02472",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is request.getParameterValues('BenchmarkTest02472'), which is attacker-controlled (HTTP parameter). However, after the source, the value `param` flows through `doSomething`, where it is Base64-encoded and then immediately Base64-decoded, yielding essentially the original bytes. But crucially, the next step on the reported trace is `bar = doSomething(request, param)` then the sink uses `bar`. The reported trace incorrectly states the sink uses `values[0]` directly; the actual variable used at line 56 is `bar`, not `values[0]`. While `bar` still carries attacker input, the explanation misidentifies the trace. More importantly, the sink `idc.search` is passed `filter`, which is built from `bar`. The filter string is `(&(objectclass=person))(|(uid=` + bar + `)(street={0}))`. Although no explicit sanitisation occurs, the finding is weakened because `bar` is the result of a decodeBase64 of an encodeBase64 of the original param. This is a trivial identity operation (except "
+    },
+    {
+      "case": "BenchmarkTest02474",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02478",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The reported source is request.getParameterValues('BenchmarkTest02478'), which is attacker-controlled. However, the trace is incorrect: the analysis claims input is passed through Base64 decode/encode, but the actual code at lines 56-58 unconditionally initializes `input` to a single-byte array {(byte)'?'} and then possibly overwrites it only if `inputParam instanceof String`. The variable `inputParam` is assigned `bar` (which equals the original param string), so the `if (inputParam instanceof String)` branch is taken, and `input` becomes `bar.getBytes()`. But that is the actual data flow. The key issue is that the sink is `MessageDigest.getInstance(algorithm)` on line 55, and the algorithm comes from a properties file with a hard default of SHA512, which is not attacker-controlled. The actual data-dependent sink is `md.update(input)` on line 70. Even if the algorithm were weak, the properties file is an external configuration file, not attacker-controlled. The finding misidentifies t"
+    },
+    {
+      "case": "BenchmarkTest02491",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source is attacker-controlled (HTTP parameter), but the trace described in the finding does not match the actual code. In the actual code, the parameter is only assigned to 'param' and then passed to 'doSomething(request, param)'. Inside 'doSomething', the parameter is assigned to 'a17852', manipulated in a StringBuilder, stored in a HashMap, retrieved, halved via substring, Base64 encoded/decoded, split, and then completely discarded. The actual static string 'g17852 = \"barbarians_at_the_gate\"' is passed to 'thing.doSomething', and the return value is assigned to 'bar'. Therefore, the tainted value is overwritten/replaced by a constant before reaching the sink. The sink is 'response.getWriter().println(bar.toCharArray())' where 'bar' is the return value of a method called with a constant string, not the parameter. No reachable path exists where the attacker-controlled parameter influences the output. All branches on the path are reachable but the data flow from source to sink is b"
+    },
+    {
+      "case": "BenchmarkTest02496",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "ProviderBlocked: HTTP 403 from gateway at https://api.sarvam.ai/v1/chat/completions (request body rejected)",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02508",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02523",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The analyst correctly identified that the switchTarget is derived from the constant string \"ABC\", so it is always 'B'. The cases 'A', 'C', and 'D' are never reached, and the default case is also never reached because 'B' is an explicit case. The default value of bar is always the safe constant \"bob\" (or \"bob's your uncle\" in the default clause, but that clause is unreachable). Therefore, the tainted value from request.getParameterValues(\"BenchmarkTest02523\") cannot reach the session putValue sink. The trace is invalid because the source does not reach the sink. Additionally, the sink line 51 uses putValue, which is not a standard Servlet API method (the correct method is setAttribute), but even assuming it is a valid sink, the data flow is blocked by the unreachable switch cases. All branches on the path are not reachable: the switchTarget is constant 'B', making cases A, C, D, and default unreachable. The source is attacker-controlled, but the taint is overwritten/replaced by a consta"
+    },
+    {
+      "case": "BenchmarkTest02526",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02553",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The analyst's explanation incorrectly describes the doSomething method. In doSomething, the value retrieved from keyB-11026 is assigned to local variable 'bar', but then 'bar' is immediately overwritten by the value retrieved from keyA-11026, which is the constant string 'a_Value'. The final returned value is therefore the constant 'a_Value', not the attacker-controlled 'param'. However, the claimed path states that bar becomes 'a_Value' and the LDAP filter is constructed with a hardcoded value. This means the source 'request.getQueryString()' does not reach the sink 'ctx.search' as a tainted value; the value is overwritten by a constant before use. Additionally, the trace incorrectly states that the value placed under keyB-11026 is overwritten by the value retrieved from keyA-11026 before returning. In reality, the put under keyB-11026 is never retrieved because get(keyB-11026) is followed by get(keyA-11026), which overwrites bar. The taint is lost. Therefore, the finding is a false p"
+    },
+    {
+      "case": "BenchmarkTest02563",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source 'request.getQueryString()' is attacker-controlled, but the trace incorrectly follows the data flow. Line 76 shows fileName = TESTFILES_DIR + bar, where 'bar' is the sink variable. The finding trace claims 'bar' comes from 'param' via substring and URLDecoder, but inspection of doSomething(param) reveals it ignores the input 'param' entirely after a static assignment (g99746 = \"barbarians_at_the_gate\"). The variable 'bar' is returned from doSomething as a static string, so the tainted parameter value is overwritten and replaced by a constant before reaching the File constructor. Therefore, no path traversal is possible via the query string. All branches are reachable, but the data is not propagated to the sink. The sink receives a constant, not attacker-controlled data."
+    },
+    {
+      "case": "BenchmarkTest02568",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The claimed source is attacker-controlled (request.getQueryString() is external input). However, the trace is incorrect: the sink is reached via fileName = Utils.TESTFILES_DIR + bar, and then fos = new java.io.FileOutputStream(fileName). The tainted value 'bar' flows into doSomething, which returns either param, 'bob', or \"bob's your uncle\". The switchTarget is determined by guess.charAt(1) where guess = \"ABC\", so switchTarget = 'B'. Therefore, only the case 'B' is reachable, which assigns bar = \"bob\". The path where bar = param (enabling path traversal) is unreachable because switchTarget is a constant 'B' and never matches 'A', 'C', or 'D'. The constant string 'bob' is a safe literal, so the sink receives a constant-derived path, not attacker-controlled tainted data. The trace claiming substring->param->doSomething->bar->fileName is false because the branch to param is unreachable. Thus the vulnerability is a false positive."
+    },
+    {
+      "case": "BenchmarkTest02598",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02609",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02673",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02675",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "The source is HttpServletRequest param, which is attacker-controlled. However, the trace has a critical flaw: the value from `scr.getTheValue(\"BenchmarkTest02675\")` is passed to `doSomething`, but `bar` is NOT always used to derive the hash input. On line 51, `input` is initialized as a constant byte array {(byte) '?'}, a fixed-size single-character array. On line 52, `Object inputParam = bar` assigns the potentially tainted `bar` to `inputParam`, but then on line 53, `if (inputParam instanceof String) input = ((String) inputParam).getBytes();` only replaces `input` if `inputParam` is a String. Since `bar` is always a String (doSomething returns String), this condition is true, BUT the assignment happens AFTER the constant initialization. Crucially, the earlier constant assignment on line 51 means `input` is initially set to a constant, and while line 53 overwrites it, the code also contains an InputStream branch (lines 54-64) that would not be taken because `bar` is a String. More imp"
+    },
+    {
+      "case": "BenchmarkTest02680",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02698",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": "ProviderBlocked: HTTP 403 from gateway at https://api.sarvam.ai/v1/chat/completions (request body rejected)",
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02710",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02726",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02732",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": false,
+      "verified": false,
+      "error": null,
+      "verifier_reason": null
+    },
+    {
+      "case": "BenchmarkTest02735",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "The source is a HttpServletRequest parameter, which is attacker-controlled. The trace path is param -> doSomething -> bar -> sql -> queryForObject. In doSomething, the switch target is guess.charAt(1) == 'B'. Since switchTarget is determined by the constant string \"ABC\", only case 'B' is reachable. In case 'B', bar is assigned the constant \"bob\", which is safe. Therefore the parameter never reaches the SQL sink on a reachable path; the finding is a false positive."
+    }
+  ]
+}

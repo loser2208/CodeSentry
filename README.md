@@ -120,25 +120,42 @@ or accounting bug fails the build. A manual `live-eval` job runs Sarvam with the
 
 ### Results
 
-| Run | Model | Cases | Precision | Recall | FPR | Benchmark score | Tokens / file |
+| Run | Model | Cases | Precision | Recall | FPR | Benchmark score (95% CI) | Tokens / file |
 |---|---|---|---|---|---|---|---|
 | static pass | none | 2,740 | 0.516 | 1.000 | 1.000 | 0.000 | 0 |
-| analyst + verifier | `sarvam-105b` | 220 | *re-run pending* | | | | |
+| run 2: analyst only | `sarvam-105b` | 220 | 0.559 | 0.473 | 0.373 | 0.100 [-0.024, 0.223] | 3,615 (both stages) |
+| run 2: analyst + verifier v1 | `sarvam-105b` | 220 | 0.809 | 0.154 | 0.036 | 0.118 [0.048, 0.188] | |
+| run 3: analyst + verifier v2 | `sarvam-105b` | 220 | *pending* | | | | |
 
-The first live run failed in an instructive way and is kept in
-[`results/sarvam-105b_run1_failed.md`](results/sarvam-105b_run1_failed.md): 183 of 220
-files returned no usable answer because the model's default reasoning used up the whole
-4,000-token budget before it wrote any JSON, and 6 command-injection files were refused
-by the API gateway (HTML 403). The fixes are in the commit that follows it, and the eval
-now reports errors by type plus a score on answered cases only, so a run like that can
-no longer look like a model result.
-`results/mock_baseline.md` shows numbers from the rule-based mock; they only
-exist to exercise the plumbing and say nothing about any model.
+What the runs showed:
+
+- **Run 1** ([`results/sarvam-105b_run1_failed.md`](results/sarvam-105b_run1_failed.md)):
+  183 of 220 files returned no usable answer. The model's default reasoning used the
+  whole 4,000-token budget before it wrote any JSON. Fixed with `--reasoning-effort`
+  (default `low`) and a larger budget; tokens per run fell from 2.46M to 0.80M.
+- **Run 2** ([`results/sarvam-105b_run2_verifier_v1.md`](results/sarvam-105b_run2_verifier_v1.md)):
+  13 of 220 files errored (6 gateway 403s on command-injection files). The verifier cut
+  the false-positive rate from 37% to 4% and raised precision from 0.56 to 0.81, but it
+  also rejected 35 of 52 real bugs, so recall fell from 0.47 to 0.15 and the overall
+  score barely moved. Reading those rejections found two causes: weak-primitive findings
+  rejected because "the input is not attacker-controlled", and real bugs rejected because
+  the analyst's trace was worded wrongly. Some hash/cipher cases also read their algorithm
+  from `benchmark.properties`, which the agents could not see.
+- **Verifier v2** (this commit): separate prompts for injection and weak-primitive
+  findings, "judge the code, not the trace", and referenced project config values passed
+  to both agents. Run 3 re-uses the cached analyst replies, so only the verifier is re-run.
+
+`results/mock_baseline.md` shows numbers from the rule-based mock; they only exist to
+exercise the plumbing and say nothing about any model.
 
 ## Design notes
 
-- **Whole-file context.** The analyst sees the full file with line numbers and the
-  pattern hits as hints, not conclusions. There is no cross-file taint tracking yet.
+- **Whole-file context.** The analyst sees the full file with line numbers, the
+  pattern hits as hints (not conclusions), and the values of any `.properties` keys the
+  file reads. There is no cross-file taint tracking yet.
+- **Category-aware verification.** Injection findings are checked for a real
+  attacker-controlled path; weak-primitive findings are checked for the algorithm or
+  flag actually used, since they need no tainted input.
 - **Structured output without trusting it.** Replies are parsed leniently (code
   fences, stray prose, `<think>` blocks), validated against the schema, clamped
   (line range, confidence), and off-schema categories are dropped. A reply that

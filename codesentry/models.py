@@ -25,6 +25,9 @@ CATEGORIES: dict[str, dict[str, Any]] = {
     "tlsverify": {"cwe": 295, "name": "TLS certificate verification disabled", "severity": "high"},
 }
 
+# Findings about weak primitives do not need attacker-controlled input to be real.
+WEAK_PRIMITIVE_CATEGORIES = {"crypto", "hash", "weakrand", "securecookie", "tlsverify"}
+
 SEVERITIES = ("critical", "high", "medium", "low")
 SEVERITY_WEIGHT = {"critical": 4.0, "high": 3.0, "medium": 2.0, "low": 1.0}
 
@@ -39,6 +42,7 @@ class Candidate:
     sink_lines: list[int]  # 1-based line numbers of matched sinks
     code: str  # full file text (files are kept whole; see ingest.py)
     sinks: dict[str, list[int]] = field(default_factory=dict)  # category -> sink lines
+    config: dict[str, str] = field(default_factory=dict)  # project config values this file references
 
     def numbered_code(self) -> str:
         return "\n".join(f"{i:4d}| {line}" for i, line in enumerate(self.code.splitlines(), start=1))

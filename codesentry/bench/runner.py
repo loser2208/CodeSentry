@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from ..cost import CostLedger
-from ..ingest import build_candidate
+from ..ingest import attach_config, build_candidate, find_properties, load_properties
 from ..llm import LLMClient
 from ..pipeline import Pipeline, PipelineConfig
 from .metrics import evaluate
@@ -40,6 +40,12 @@ def run_eval(
     cases = stratified_sample(load_cases(bench_dir), sample, seed)
     root = Path(bench_dir) / "src/main/java/org/owasp/benchmark/testcode"
     cands = {c.name: build_candidate(c.path, root) for c in cases}
+    # the benchmark picks some algorithms from benchmark.properties (e.g. hashAlg1=MD5);
+    # a real scan reads project config the same way
+    config = load_properties(find_properties(Path(bench_dir) / "src/main/resources"))
+    for cand in cands.values():
+        if cand is not None:
+            attach_config(cand, config)
 
     labels = [c.real for c in cases]
     cats = [c.category for c in cases]
@@ -55,6 +61,7 @@ def run_eval(
         "seed": seed,
         "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": None,
+        "config_values": len(config),
     }
 
     if client is not None:

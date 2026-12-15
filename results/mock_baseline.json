@@ -5,9 +5,11 @@
     "real": 110,
     "fake": 110,
     "seed": 7,
-    "date": "2026-12-15T15:36:03+00:00",
+    "date": "2026-12-15T17:21:57+00:00",
     "model": "mock-rules-v1",
-    "errors": 0
+    "config_values": 124,
+    "errors": 0,
+    "error_types": {}
   },
   "modes": {
     "static": {
@@ -405,7 +407,7 @@
       "analyze": {
         "calls": 220,
         "cached_calls": 0,
-        "input_tokens": 387251,
+        "input_tokens": 387522,
         "output_tokens": 39578,
         "usd": null,
         "latency_p50_s": 0.0,
@@ -414,7 +416,7 @@
       "verify": {
         "calls": 220,
         "cached_calls": 0,
-        "input_tokens": 324840,
+        "input_tokens": 336219,
         "output_tokens": 4620,
         "usd": null,
         "latency_p50_s": 0.0,
@@ -423,12 +425,12 @@
     },
     "total": {
       "calls": 440,
-      "input_tokens": 712091,
+      "input_tokens": 723741,
       "output_tokens": 44198,
       "usd": null
     },
     "per_file": {
-      "tokens": 3437.7,
+      "tokens": 3490.6,
       "usd": null
     }
   },
