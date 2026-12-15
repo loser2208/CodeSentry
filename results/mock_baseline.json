@@ -1,0 +1,2637 @@
+{
+  "meta": {
+    "benchmark": "OWASP Benchmark v1.2 (Java)",
+    "cases": 220,
+    "real": 110,
+    "fake": 110,
+    "seed": 7,
+    "date": "2026-12-15T15:36:03+00:00",
+    "model": "mock-rules-v1",
+    "errors": 0
+  },
+  "modes": {
+    "static": {
+      "tp": 110,
+      "fp": 110,
+      "fn": 0,
+      "tn": 0,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "accuracy": 0.5,
+      "youden": 0.0,
+      "benchmark_score": 0.0,
+      "ci95": {
+        "benchmark_score": [
+          0.0,
+          0.0
+        ],
+        "precision": [
+          0.4318,
+          0.5591
+        ],
+        "fpr": [
+          1.0,
+          1.0
+        ]
+      },
+      "per_category": {
+        "cmdi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "crypto": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "hash": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "ldapi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "pathtraver": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "securecookie": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "sqli": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "trustbound": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "weakrand": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "xpathi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "xss": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        }
+      }
+    },
+    "analyst": {
+      "tp": 110,
+      "fp": 110,
+      "fn": 0,
+      "tn": 0,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "accuracy": 0.5,
+      "youden": 0.0,
+      "benchmark_score": 0.0,
+      "ci95": {
+        "benchmark_score": [
+          0.0,
+          0.0
+        ],
+        "precision": [
+          0.4318,
+          0.5591
+        ],
+        "fpr": [
+          1.0,
+          1.0
+        ]
+      },
+      "per_category": {
+        "cmdi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "crypto": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "hash": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "ldapi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "pathtraver": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "securecookie": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "sqli": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "trustbound": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "weakrand": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "xpathi": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        },
+        "xss": {
+          "tp": 10,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "score": 0.0
+        }
+      }
+    },
+    "verified": {
+      "tp": 58,
+      "fp": 23,
+      "fn": 52,
+      "tn": 87,
+      "tpr": 0.5273,
+      "fpr": 0.2091,
+      "precision": 0.716,
+      "f1": 0.6073,
+      "accuracy": 0.6591,
+      "youden": 0.3182,
+      "benchmark_score": 0.3182,
+      "ci95": {
+        "benchmark_score": [
+          0.2547,
+          0.3913
+        ],
+        "precision": [
+          0.6087,
+          0.8125
+        ],
+        "fpr": [
+          0.1308,
+          0.2929
+        ]
+      },
+      "per_category": {
+        "cmdi": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 7,
+          "tn": 8,
+          "tpr": 0.3,
+          "fpr": 0.2,
+          "score": 0.1
+        },
+        "crypto": {
+          "tp": 10,
+          "fp": 8,
+          "fn": 0,
+          "tn": 2,
+          "tpr": 1.0,
+          "fpr": 0.8,
+          "score": 0.2
+        },
+        "hash": {
+          "tp": 10,
+          "fp": 7,
+          "fn": 0,
+          "tn": 3,
+          "tpr": 1.0,
+          "fpr": 0.7,
+          "score": 0.3
+        },
+        "ldapi": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "tn": 10,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "score": 0.0
+        },
+        "pathtraver": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "tn": 10,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "score": 0.0
+        },
+        "securecookie": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "score": 1.0
+        },
+        "sqli": {
+          "tp": 5,
+          "fp": 3,
+          "fn": 5,
+          "tn": 7,
+          "tpr": 0.5,
+          "fpr": 0.3,
+          "score": 0.2
+        },
+        "trustbound": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "tn": 10,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "score": 0.0
+        },
+        "weakrand": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "score": 1.0
+        },
+        "xpathi": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "tn": 10,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "score": 0.0
+        },
+        "xss": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 0,
+          "tn": 7,
+          "tpr": 1.0,
+          "fpr": 0.3,
+          "score": 0.7
+        }
+      }
+    },
+    "verifier_effect": {
+      "false_positives_removed": 87,
+      "fp_reduction": 0.7909,
+      "true_positives_kept": 0.5273
+    }
+  },
+  "cost": {
+    "stages": {
+      "analyze": {
+        "calls": 220,
+        "cached_calls": 0,
+        "input_tokens": 387251,
+        "output_tokens": 39578,
+        "usd": null,
+        "latency_p50_s": 0.0,
+        "latency_p95_s": 0.0
+      },
+      "verify": {
+        "calls": 220,
+        "cached_calls": 0,
+        "input_tokens": 324840,
+        "output_tokens": 4620,
+        "usd": null,
+        "latency_p50_s": 0.0,
+        "latency_p95_s": 0.0
+      }
+    },
+    "total": {
+      "calls": 440,
+      "input_tokens": 712091,
+      "output_tokens": 44198,
+      "usd": null
+    },
+    "per_file": {
+      "tokens": 3437.7,
+      "usd": null
+    }
+  },
+  "cases": [
+    {
+      "case": "BenchmarkTest00016",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00023",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00044",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00047",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00077",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00097",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00116",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00118",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00123",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00124",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00128",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00129",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00140",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00159",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00176",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00177",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00210",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00211",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00221",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00222",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00233",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00235",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00241",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00255",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00262",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00264",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00269",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00272",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00300",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00308",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00320",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00325",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00334",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00347",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00367",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00370",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00387",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00395",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00396",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00397",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00405",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00414",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00434",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00442",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00450",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00453",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00458",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00464",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00469",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00479",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00491",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00494",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00499",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00517",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00520",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00523",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00547",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00579",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00605",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00609",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00615",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00617",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00630",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00639",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00640",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00647",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00668",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00669",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00683",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00758",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00770",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00821",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00860",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00872",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00892",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00903",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00905",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00937",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00941",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00948",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00955",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00964",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest00980",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00987",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00993",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest00996",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01020",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01027",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01055",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01064",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01074",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01101",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01119",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01142",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01154",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01186",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01207",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01222",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01223",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01225",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01238",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01241",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01242",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01251",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01283",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01285",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01287",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01302",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01316",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01325",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01339",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01380",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01397",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01403",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01438",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01446",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01454",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01456",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01465",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01472",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01478",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01479",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01482",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01487",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01498",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01501",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01507",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01512",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01516",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01522",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01523",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01561",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01568",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01577",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01604",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01616",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01689",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01692",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01732",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01734",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01735",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01736",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01750",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01755",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01760",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01763",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01764",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01768",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01785",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01789",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01815",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01821",
+      "category": "xpathi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01831",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01855",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01872",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01883",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01892",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01894",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01905",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01911",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01931",
+      "category": "weakrand",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01935",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01959",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01972",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01981",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest01986",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest01994",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02007",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02010",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02011",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02015",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02023",
+      "category": "crypto",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02025",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02036",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02064",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02065",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02104",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02114",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02115",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02119",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02123",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02153",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02160",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02187",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02189",
+      "category": "xpathi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02204",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02247",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02262",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02263",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02281",
+      "category": "sqli",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02298",
+      "category": "crypto",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02303",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02306",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02339",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02377",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02385",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02436",
+      "category": "weakrand",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02446",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02466",
+      "category": "pathtraver",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02472",
+      "category": "ldapi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02474",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02478",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02491",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02496",
+      "category": "cmdi",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02508",
+      "category": "securecookie",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02523",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02526",
+      "category": "trustbound",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02553",
+      "category": "ldapi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02563",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02568",
+      "category": "pathtraver",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02598",
+      "category": "xss",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02609",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02673",
+      "category": "hash",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02675",
+      "category": "hash",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02680",
+      "category": "xss",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02698",
+      "category": "cmdi",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02710",
+      "category": "securecookie",
+      "real": true,
+      "static": true,
+      "analyst": true,
+      "verified": true,
+      "error": null,
+      "verifier_reason": "mock rule: no mitigation found"
+    },
+    {
+      "case": "BenchmarkTest02726",
+      "category": "trustbound",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02732",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    },
+    {
+      "case": "BenchmarkTest02735",
+      "category": "sqli",
+      "real": false,
+      "static": true,
+      "analyst": true,
+      "verified": false,
+      "error": null,
+      "verifier_reason": "mock rule: safe pattern found"
+    }
+  ]
+}

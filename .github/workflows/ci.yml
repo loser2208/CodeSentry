@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Sarvam model for the live eval"
+        default: "sarvam-105b"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  eval-gate:
+    # Runs the full pipeline offline with the rule-based mock and gates it against
+    # the committed baseline, so plumbing regressions (parsing, verification,
+    # scoring, cost accounting) fail the build.
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: ./scripts/fetch_owasp_benchmark.sh
+      - run: codesentry eval --provider mock --sample 220 --ci-iters 300 --out results/ci_mock.json
+      - run: codesentry gate --current results/ci_mock.json --baseline results/mock_baseline.json
+
+  live-eval:
+    # Manual only: real model, real money. Needs the SARVAM_API_KEY repository secret.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: ./scripts/fetch_owasp_benchmark.sh
+      - run: codesentry eval --provider sarvam --model "${{ inputs.model }}" --sample 220 --rpm 60 --out "results/${{ inputs.model }}.json"
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-eval
+          path: results/

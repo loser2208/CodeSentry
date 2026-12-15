@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codesentry"
+version = "0.1.0"
+description = "LLM agent pipeline that finds security bugs in code, verifies them with a second agent, and measures itself on the OWASP Benchmark."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []  # standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+codesentry = "codesentry.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["codesentry*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
