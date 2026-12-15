@@ -23,13 +23,24 @@ def _add_llm_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--price-in", type=float, default=None, help="USD per 1M input tokens, for cost reporting")
     p.add_argument("--price-out", type=float, default=None, help="USD per 1M output tokens, for cost reporting")
     p.add_argument("--no-cache", action="store_true", help="do not read or write the response cache")
-    p.add_argument("--max-tokens", type=int, default=4000, help="max output tokens per analyst call (verifier gets 3/8)")
+    p.add_argument("--max-tokens", type=int, default=8000, help="max output tokens per analyst call (verifier gets 3/8)")
+    p.add_argument(
+        "--reasoning-effort",
+        choices=["off", "low", "medium", "high", "max"],
+        default=None,
+        help="reasoning level for reasoning models; 'off' disables thinking (sarvam default: low)",
+    )
 
 
 def cmd_scan(a: argparse.Namespace) -> int:
     cands, scanned = collect_candidates(a.path)
     print(f"Scanned {scanned} source files; {len(cands)} have candidate sinks.")
-    client = make_client(a.provider, a.model, cache_path=None if a.no_cache else ".codesentry_cache/responses.sqlite")
+    client = make_client(
+        a.provider,
+        a.model,
+        cache_path=None if a.no_cache else ".codesentry_cache/responses.sqlite",
+        reasoning_effort=a.reasoning_effort,
+    )
     ledger = CostLedger(a.price_in, a.price_out)
     pipe = Pipeline(
         client,
@@ -65,7 +76,12 @@ def cmd_eval(a: argparse.Namespace) -> int:
 
     client = None
     if not a.static_only:
-        client = make_client(a.provider, a.model, cache_path=None if a.no_cache else ".codesentry_cache/responses.sqlite")
+        client = make_client(
+            a.provider,
+            a.model,
+            cache_path=None if a.no_cache else ".codesentry_cache/responses.sqlite",
+            reasoning_effort=a.reasoning_effort,
+        )
     res = run_eval(
         a.bench_dir,
         client,

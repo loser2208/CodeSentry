@@ -11,6 +11,7 @@ in its file, which is how the OWASP Benchmark scorecards count tool results.
 from __future__ import annotations
 
 import datetime as dt
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -34,7 +35,7 @@ def run_eval(
     price_out: float | None = None,
     ci_iters: int = 1000,
     progress: bool = True,
-    max_tokens: int = 4000,
+    max_tokens: int = 8000,
 ) -> dict[str, Any]:
     cases = stratified_sample(load_cases(bench_dir), sample, seed)
     root = Path(bench_dir) / "src/main/java/org/owasp/benchmark/testcode"
@@ -98,7 +99,16 @@ def run_eval(
             "true_positives_kept": round(v["tp"] / a["tp"], 4) if a["tp"] else 0.0,
         }
         cost = ledger.summary(n_files=len(todo))
-        meta["errors"] = sum(1 for r in results.values() if r.error)
+        errs = [r.error for r in results.values() if r.error]
+        meta["errors"] = len(errs)
+        meta["error_types"] = dict(sorted(Counter(e.split(":", 1)[0] for e in errs).items()))
+        # Same metrics on the cases the model actually answered, so a provider outage or
+        # gateway block is visible instead of silently counting as "not vulnerable".
+        ok = [i for i, row in enumerate(rows) if not row["error"]]
+        if ok and len(ok) < len(cases):
+            sub = lambda xs: [xs[i] for i in ok]
+            modes["verified_answered_only"] = evaluate(sub(verified), sub(labels), sub(cats), ci_iters=ci_iters)
+            modes["verified_answered_only"]["cases"] = len(ok)
     else:
         rows = [
             {"case": c.name, "category": c.category, "real": c.real, "static": s} for c, s in zip(cases, static)
@@ -114,17 +124,26 @@ def eval_markdown(res: dict[str, Any]) -> str:
         f"- Model: `{m['model'] or 'none (static pass only)'}`",
         f"- Cases: {m['cases']} ({m['real']} real, {m['fake']} fake), stratified by category and label, seed {m['seed']}",
         f"- Run at: {m['date']}",
+    ]
+    if m.get("errors"):
+        kinds = ", ".join(f"{k} x{v}" for k, v in (m.get("error_types") or {}).items())
+        out += [
+            f"- **Errors: {m['errors']} of {m['cases']} files got no usable answer** ({kinds}). "
+            "They count as 'not flagged' below; see the answered-only row.",
+        ]
+    out += [
         "",
         "| Mode | Precision | Recall (TPR) | FPR | F1 | Benchmark score (95% CI) |",
         "|---|---|---|---|---|---|",
     ]
-    for name in ("static", "analyst", "verified"):
+    for name in ("static", "analyst", "verified", "verified_answered_only"):
         x = res["modes"].get(name)
         if not x:
             continue
         lo, hi = x["ci95"]["benchmark_score"]
+        label = f"verified, answered only (n={x['cases']})" if name == "verified_answered_only" else name
         out.append(
-            f"| {name} | {x['precision']:.3f} | {x['tpr']:.3f} | {x['fpr']:.3f} | {x['f1']:.3f} | "
+            f"| {label} | {x['precision']:.3f} | {x['tpr']:.3f} | {x['fpr']:.3f} | {x['f1']:.3f} | "
             f"{x['benchmark_score']:.3f} [{lo:.3f}, {hi:.3f}] |"
         )
     eff = res["modes"].get("verifier_effect")

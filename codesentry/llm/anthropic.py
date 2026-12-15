@@ -35,6 +35,7 @@ class AnthropicProvider:
             output_tokens=int(usage.get("output_tokens", 0)),
             latency_s=latency,
             model=self.model,
+            finish_reason="length" if data.get("stop_reason") == "max_tokens" else data.get("stop_reason"),
         )
 
 

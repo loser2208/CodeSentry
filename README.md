@@ -71,6 +71,12 @@ export ANTHROPIC_API_KEY=...
 codesentry scan path/to/repo --provider anthropic --model claude-haiku-5-5
 ```
 
+Reasoning models such as `sarvam-105b` think before answering, and the thinking is
+billed as output and counts against the token budget. CodeSentry sends
+`reasoning_effort=low` to Sarvam by default; use `--reasoning-effort off|low|medium|high|max`
+and `--max-tokens` (default 8,000) to trade accuracy for cost. Set
+`CODESENTRY_DEBUG_DIR=some/dir` to save every raw API response for debugging.
+
 `scan` writes `report.md` (ranked findings with fixes), `findings.json` (kept and
 rejected findings with the verifier's reasons, plus the cost ledger) and
 `findings.sarif`. `--fail-on high` exits non-zero for CI. Add
@@ -117,9 +123,15 @@ or accounting bug fails the build. A manual `live-eval` job runs Sarvam with the
 | Run | Model | Cases | Precision | Recall | FPR | Benchmark score | Tokens / file |
 |---|---|---|---|---|---|---|---|
 | static pass | none | 2,740 | 0.516 | 1.000 | 1.000 | 0.000 | 0 |
-| analyst + verifier | `sarvam-105b` | 220 | *not run yet* | | | | |
+| analyst + verifier | `sarvam-105b` | 220 | *re-run pending* | | | | |
 
-Fill the second row from `results/sarvam-105b.md` after a real run.
+The first live run failed in an instructive way and is kept in
+[`results/sarvam-105b_run1_failed.md`](results/sarvam-105b_run1_failed.md): 183 of 220
+files returned no usable answer because the model's default reasoning used up the whole
+4,000-token budget before it wrote any JSON, and 6 command-injection files were refused
+by the API gateway (HTML 403). The fixes are in the commit that follows it, and the eval
+now reports errors by type plus a score on answered cases only, so a run like that can
+no longer look like a model result.
 `results/mock_baseline.md` shows numbers from the rule-based mock; they only
 exist to exercise the plumbing and say nothing about any model.
 
@@ -132,7 +144,9 @@ exist to exercise the plumbing and say nothing about any model.
   (line range, confidence), and off-schema categories are dropped. A reply that
   still fails gets one repair round with the error message.
 - **Fail soft.** A file that errors is reported, not fatal; a verifier reply that
-  cannot be parsed leaves the finding unverified rather than dropping it.
+  cannot be parsed leaves the finding unverified rather than dropping it. Replies cut
+  off at the token limit are not "repaired" (the retry would be cut off the same way)
+  and are never cached.
 - **Deterministic reruns.** Temperature 0 plus the SQLite cache keyed on
   (model, prompts, settings) makes re-scoring free and reproducible.
 
@@ -157,5 +171,8 @@ results/                   committed baselines
   transfer one-to-one to real codebases.
 - Single-file analysis misses flows that cross files or services.
 - LLM output varies across model versions; pin the model and keep a baseline.
+- Some providers' gateways reject requests that contain exploit-looking code (seen as
+  HTML 403s on command-injection files with Sarvam). CodeSentry reports these as
+  `ProviderBlocked` errors and does not try to get around them.
 
 The OWASP Benchmark is GPL-2.0 and is downloaded, not vendored. CodeSentry is MIT.

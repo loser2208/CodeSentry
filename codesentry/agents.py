@@ -16,6 +16,10 @@ class ParseError(ValueError):
     pass
 
 
+class TruncatedOutput(ParseError):
+    """The model hit max_tokens before finishing its answer (often: reasoning used the budget)."""
+
+
 def extract_json(text: str) -> dict[str, Any]:
     """Pull the first JSON object out of a model reply (handles code fences and stray prose)."""
     t = text.strip()
@@ -114,9 +118,20 @@ def _call_with_repair(client: LLMClient, ledger: CostLedger, stage: str, system:
     try:
         return parse(extract_json(resp.text))
     except ParseError as e:
+        if resp.finish_reason == "length":
+            # asking again with the same budget would be cut off the same way
+            raise TruncatedOutput(
+                f"reply cut off at max_tokens={max_tokens} ({resp.output_tokens} output tokens); "
+                "raise --max-tokens or lower --reasoning-effort"
+            ) from e
         resp2 = client.complete(system, user + REPAIR_SUFFIX.format(error=e), json_mode=True, max_tokens=max_tokens)
         ledger.record(f"{stage}_repair", resp2)
-        return parse(extract_json(resp2.text))
+        try:
+            return parse(extract_json(resp2.text))
+        except ParseError as e2:
+            if resp2.finish_reason == "length":
+                raise TruncatedOutput(f"repair reply cut off at max_tokens={max_tokens}") from e2
+            raise
 
 
 class Analyst:
