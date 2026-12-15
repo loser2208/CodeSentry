@@ -74,7 +74,7 @@ codesentry scan path/to/repo --provider anthropic --model claude-haiku-5-5
 `scan` writes `report.md` (ranked findings with fixes), `findings.json` (kept and
 rejected findings with the verifier's reasons, plus the cost ledger) and
 `findings.sarif`. `--fail-on high` exits non-zero for CI. Add
-`--price-in/--price-out` (USD per 1M tokens) to get dollar costs next to tokens.
+`--price-in/--price-out` (USD per 1M tokens) to get dollar costs next to tokens. Reasoning models such as `sarvam-105b` spend output tokens on thinking; raise `--max-tokens` (default 4000) if replies come back empty or cut off.
 
 Supported: Java (11 OWASP categories: SQLi, command injection, path traversal,
 XSS, LDAP/XPath injection, trust boundary, weak cipher, weak hash, weak random,

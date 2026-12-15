@@ -52,6 +52,9 @@ class PipelineConfig:
     # it to skip verifier calls that cannot change the score (findings outside the case's
     # category); it never tells the model anything about the label.
     verify_only: dict[str, set[str]] | None = None
+    # Reasoning models (e.g. sarvam-105b) spend output tokens on thinking, so leave headroom.
+    analyst_max_tokens: int = 4000
+    verifier_max_tokens: int = 1500
 
 
 class Pipeline:
@@ -59,8 +62,8 @@ class Pipeline:
         self.config = config or PipelineConfig()
         self.ledger = ledger or CostLedger()
         limited = _LimitedClient(client, RateLimiter(self.config.rpm))
-        self.analyst = Analyst(limited, self.ledger)
-        self.verifier = Verifier(limited, self.ledger)
+        self.analyst = Analyst(limited, self.ledger, max_tokens=self.config.analyst_max_tokens)
+        self.verifier = Verifier(limited, self.ledger, max_tokens=self.config.verifier_max_tokens)
 
     def _process(self, cand: Candidate) -> FileResult:
         result = FileResult(file=cand.file, candidate_categories=cand.categories)

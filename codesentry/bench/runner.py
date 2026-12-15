@@ -34,6 +34,7 @@ def run_eval(
     price_out: float | None = None,
     ci_iters: int = 1000,
     progress: bool = True,
+    max_tokens: int = 4000,
 ) -> dict[str, Any]:
     cases = stratified_sample(load_cases(bench_dir), sample, seed)
     root = Path(bench_dir) / "src/main/java/org/owasp/benchmark/testcode"
@@ -59,7 +60,15 @@ def run_eval(
         meta["model"] = client.model
         ledger = CostLedger(price_in, price_out)
         verify_only = {Path(c.path).name: {c.category} for c in cases}
-        pipe = Pipeline(client, ledger, PipelineConfig(verify=True, workers=workers, rpm=rpm, verify_only=verify_only))
+        cfg = PipelineConfig(
+            verify=True,
+            workers=workers,
+            rpm=rpm,
+            verify_only=verify_only,
+            analyst_max_tokens=max_tokens,
+            verifier_max_tokens=max(500, max_tokens * 3 // 8),
+        )
+        pipe = Pipeline(client, ledger, cfg)
         todo = [cands[c.name] for c in cases if cands[c.name] is not None]
         results = {r.file: r for r in pipe.run(todo, progress=progress)}
         analyst, verified = [], []

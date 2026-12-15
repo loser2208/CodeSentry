@@ -23,6 +23,7 @@ def _add_llm_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--price-in", type=float, default=None, help="USD per 1M input tokens, for cost reporting")
     p.add_argument("--price-out", type=float, default=None, help="USD per 1M output tokens, for cost reporting")
     p.add_argument("--no-cache", action="store_true", help="do not read or write the response cache")
+    p.add_argument("--max-tokens", type=int, default=4000, help="max output tokens per analyst call (verifier gets 3/8)")
 
 
 def cmd_scan(a: argparse.Namespace) -> int:
@@ -30,7 +31,17 @@ def cmd_scan(a: argparse.Namespace) -> int:
     print(f"Scanned {scanned} source files; {len(cands)} have candidate sinks.")
     client = make_client(a.provider, a.model, cache_path=None if a.no_cache else ".codesentry_cache/responses.sqlite")
     ledger = CostLedger(a.price_in, a.price_out)
-    pipe = Pipeline(client, ledger, PipelineConfig(verify=not a.no_verify, workers=a.workers, rpm=a.rpm))
+    pipe = Pipeline(
+        client,
+        ledger,
+        PipelineConfig(
+            verify=not a.no_verify,
+            workers=a.workers,
+            rpm=a.rpm,
+            analyst_max_tokens=a.max_tokens,
+            verifier_max_tokens=max(500, a.max_tokens * 3 // 8),
+        ),
+    )
     results = pipe.run(cands, progress=True)
     cost = ledger.summary(n_files=len(cands) or None)
     meta = {"target": str(a.path), "model": client.model, "files_scanned": scanned, "candidates": len(cands)}
@@ -65,6 +76,7 @@ def cmd_eval(a: argparse.Namespace) -> int:
         price_in=a.price_in,
         price_out=a.price_out,
         ci_iters=a.ci_iters,
+        max_tokens=a.max_tokens,
     )
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     dump(res, a.out)
